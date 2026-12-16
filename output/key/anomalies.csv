@@ -1,0 +1,743 @@
+файл,тип ошибки,объект
+sales.csv,дубль строки,store=101 product=90096 date=2026-05-18
+sales.csv,дубль строки,store=104 product=90043 date=2026-04-05
+sales.csv,дубль строки,store=103 product=90087 date=2026-05-17
+sales.csv,дубль строки,store=102 product=90094 date=2026-04-05
+sales.csv,дубль строки,store=103 product=90075 date=2026-03-22
+sales.csv,дубль строки,store=104 product=90116 date=2026-05-12
+sales.csv,дубль строки,store=103 product=90053 date=2026-04-09
+sales.csv,дубль строки,store=101 product=90091 date=2026-05-13
+sales.csv,дубль строки,store=105 product=90103 date=2026-03-19
+sales.csv,дубль строки,store=102 product=90009 date=2026-05-10
+sales.csv,дубль строки,store=103 product=90073 date=2026-03-06
+sales.csv,дубль строки,store=103 product=90062 date=2026-05-12
+sales.csv,дубль строки,store=104 product=90065 date=2026-04-12
+sales.csv,дубль строки,store=101 product=90026 date=2026-03-10
+sales.csv,дубль строки,store=101 product=90006 date=2026-03-25
+sales.csv,дубль строки,store=103 product=90039 date=2026-03-25
+sales.csv,дубль строки,store=101 product=90038 date=2026-04-25
+sales.csv,дубль строки,store=101 product=90106 date=2026-04-01
+sales.csv,дубль строки,store=103 product=90106 date=2026-03-24
+sales.csv,дубль строки,store=102 product=90070 date=2026-04-24
+sales.csv,дубль строки,store=103 product=90073 date=2026-03-18
+sales.csv,дубль строки,store=103 product=90013 date=2026-05-11
+sales.csv,дубль строки,store=103 product=90025 date=2026-05-21
+sales.csv,дубль строки,store=105 product=90067 date=2026-05-15
+sales.csv,дубль строки,store=102 product=90060 date=2026-04-20
+sales.csv,дубль строки,store=103 product=90012 date=2026-05-29
+sales.csv,дубль строки,store=105 product=90102 date=2026-03-01
+sales.csv,дубль строки,store=104 product=90103 date=2026-04-15
+sales.csv,дубль строки,store=102 product=90015 date=2026-04-20
+sales.csv,дубль строки,store=105 product=90051 date=2026-03-20
+sales.csv,дубль строки,store=101 product=90059 date=2026-05-01
+sales.csv,дубль строки,store=104 product=90114 date=2026-05-29
+sales.csv,дубль строки,store=105 product=90057 date=2026-03-02
+sales.csv,дубль строки,store=102 product=90088 date=2026-04-27
+sales.csv,дубль строки,store=104 product=90002 date=2026-05-11
+sales.csv,дубль строки,store=103 product=90078 date=2026-05-18
+sales.csv,дубль строки,store=101 product=90016 date=2026-04-12
+sales.csv,дубль строки,store=103 product=90061 date=2026-05-19
+sales.csv,дубль строки,store=103 product=90068 date=2026-04-12
+sales.csv,дубль строки,store=102 product=90084 date=2026-04-15
+sales.csv,дубль строки,store=102 product=90097 date=2026-03-06
+sales.csv,дубль строки,store=102 product=90024 date=2026-04-20
+sales.csv,дубль строки,store=103 product=90017 date=2026-04-23
+sales.csv,дубль строки,store=104 product=90090 date=2026-04-10
+sales.csv,дубль строки,store=104 product=90002 date=2026-03-14
+sales.csv,дубль строки,store=104 product=90051 date=2026-04-18
+sales.csv,дубль строки,store=103 product=90113 date=2026-03-16
+sales.csv,дубль строки,store=101 product=90063 date=2026-03-12
+sales.csv,дубль строки,store=101 product=90070 date=2026-03-27
+sales.csv,дубль строки,store=101 product=90057 date=2026-05-29
+sales.csv,дубль строки,store=102 product=90063 date=2026-04-03
+sales.csv,дубль строки,store=105 product=90112 date=2026-05-02
+sales.csv,дубль строки,store=105 product=90047 date=2026-05-14
+sales.csv,дубль строки,store=104 product=90004 date=2026-03-11
+sales.csv,дубль строки,store=105 product=90051 date=2026-04-14
+sales.csv,дубль строки,store=101 product=90022 date=2026-05-22
+sales.csv,дубль строки,store=103 product=90057 date=2026-05-15
+sales.csv,дубль строки,store=105 product=90055 date=2026-05-21
+sales.csv,дубль строки,store=102 product=90064 date=2026-05-08
+sales.csv,дубль строки,store=101 product=90016 date=2026-03-03
+sales.csv,дубль строки,store=101 product=90043 date=2026-03-11
+sales.csv,дубль строки,store=101 product=90013 date=2026-04-03
+sales.csv,дубль строки,store=103 product=90063 date=2026-03-07
+sales.csv,дубль строки,store=104 product=90083 date=2026-03-25
+sales.csv,дубль строки,store=102 product=90063 date=2026-03-08
+sales.csv,дубль строки,store=105 product=90079 date=2026-03-07
+sales.csv,дубль строки,store=105 product=90094 date=2026-04-30
+sales.csv,дубль строки,store=103 product=90120 date=2026-05-05
+sales.csv,дубль строки,store=103 product=90018 date=2026-04-05
+sales.csv,дубль строки,store=105 product=90062 date=2026-03-17
+sales.csv,дубль строки,store=104 product=90046 date=2026-04-26
+sales.csv,дубль строки,store=104 product=90041 date=2026-04-13
+sales.csv,дубль строки,store=105 product=90115 date=2026-04-25
+sales.csv,дубль строки,store=102 product=90108 date=2026-03-29
+sales.csv,дубль строки,store=102 product=90094 date=2026-04-19
+sales.csv,дубль строки,store=101 product=90027 date=2026-03-14
+sales.csv,дубль строки,store=103 product=90036 date=2026-03-20
+sales.csv,дубль строки,store=105 product=90105 date=2026-05-06
+sales.csv,дубль строки,store=103 product=90005 date=2026-03-30
+sales.csv,дубль строки,store=104 product=90073 date=2026-05-15
+sales.csv,дубль строки,store=105 product=90096 date=2026-05-24
+sales.csv,дубль строки,store=101 product=90066 date=2026-05-29
+sales.csv,дубль строки,store=105 product=90034 date=2026-03-22
+sales.csv,дубль строки,store=103 product=90016 date=2026-05-11
+sales.csv,дубль строки,store=103 product=90058 date=2026-05-20
+sales.csv,дубль строки,store=105 product=90044 date=2026-05-19
+sales.csv,дубль строки,store=105 product=90078 date=2026-05-06
+sales.csv,дубль строки,store=104 product=90009 date=2026-05-23
+sales.csv,дубль строки,store=104 product=90118 date=2026-04-10
+sales.csv,дубль строки,store=104 product=90061 date=2026-05-12
+sales.csv,дубль строки,store=104 product=90087 date=2026-05-03
+sales.csv,дубль строки,store=102 product=90067 date=2026-05-08
+sales.csv,дубль строки,store=105 product=90086 date=2026-03-20
+sales.csv,дубль строки,store=102 product=90034 date=2026-03-19
+sales.csv,дубль строки,store=103 product=90032 date=2026-03-08
+sales.csv,дубль строки,store=103 product=90066 date=2026-03-31
+sales.csv,дубль строки,store=105 product=90020 date=2026-05-06
+sales.csv,дубль строки,store=102 product=90104 date=2026-04-02
+sales.csv,дубль строки,store=105 product=90007 date=2026-03-21
+sales.csv,дубль строки,store=103 product=90012 date=2026-03-03
+sales.csv,дубль строки,store=105 product=90101 date=2026-05-02
+sales.csv,дубль строки,store=102 product=90085 date=2026-04-08
+sales.csv,дубль строки,store=101 product=90036 date=2026-03-08
+sales.csv,дубль строки,store=101 product=90096 date=2026-05-20
+sales.csv,дубль строки,store=104 product=90069 date=2026-04-28
+sales.csv,дубль строки,store=104 product=90001 date=2026-03-04
+sales.csv,дубль строки,store=105 product=90089 date=2026-03-10
+sales.csv,дубль строки,store=104 product=90104 date=2026-03-28
+sales.csv,дубль строки,store=103 product=90079 date=2026-03-22
+sales.csv,дубль строки,store=104 product=90076 date=2026-05-03
+sales.csv,дубль строки,store=105 product=90050 date=2026-03-18
+sales.csv,дубль строки,store=101 product=90002 date=2026-03-12
+sales.csv,дубль строки,store=102 product=90078 date=2026-03-09
+sales.csv,дубль строки,store=102 product=90111 date=2026-05-29
+sales.csv,дубль строки,store=101 product=90071 date=2026-03-12
+sales.csv,дубль строки,store=104 product=90084 date=2026-04-08
+sales.csv,дубль строки,store=105 product=90069 date=2026-03-10
+sales.csv,дубль строки,store=102 product=90054 date=2026-03-17
+sales.csv,дубль строки,store=105 product=90007 date=2026-04-02
+sales.csv,дубль строки,store=105 product=90091 date=2026-04-30
+sales.csv,дубль строки,store=105 product=90055 date=2026-03-06
+sales.csv,дубль строки,store=105 product=90068 date=2026-04-11
+sales.csv,дубль строки,store=104 product=90002 date=2026-03-13
+sales.csv,дубль строки,store=101 product=90085 date=2026-05-23
+sales.csv,дубль строки,store=103 product=90058 date=2026-04-21
+sales.csv,дубль строки,store=105 product=90048 date=2026-03-04
+sales.csv,дубль строки,store=104 product=90118 date=2026-03-24
+sales.csv,дубль строки,store=101 product=90054 date=2026-04-09
+sales.csv,дубль строки,store=105 product=90055 date=2026-04-14
+sales.csv,дубль строки,store=105 product=90073 date=2026-04-19
+sales.csv,дубль строки,store=101 product=90052 date=2026-03-12
+sales.csv,дубль строки,store=102 product=90040 date=2026-04-23
+sales.csv,дубль строки,store=102 product=90030 date=2026-04-23
+sales.csv,дубль строки,store=102 product=90061 date=2026-03-30
+sales.csv,дубль строки,store=104 product=90068 date=2026-05-18
+sales.csv,дубль строки,store=105 product=90048 date=2026-05-25
+sales.csv,дубль строки,store=103 product=90047 date=2026-04-22
+sales.csv,дубль строки,store=103 product=90100 date=2026-03-16
+sales.csv,дубль строки,store=101 product=90105 date=2026-03-07
+sales.csv,дубль строки,store=105 product=90066 date=2026-03-05
+sales.csv,дубль строки,store=105 product=90022 date=2026-04-26
+sales.csv,дубль строки,store=104 product=90017 date=2026-05-25
+sales.csv,дубль строки,store=104 product=90034 date=2026-05-03
+sales.csv,дубль строки,store=104 product=90097 date=2026-03-07
+sales.csv,дубль строки,store=102 product=90113 date=2026-04-28
+sales.csv,дубль строки,store=101 product=90034 date=2026-04-01
+sales.csv,дубль строки,store=101 product=90028 date=2026-04-28
+sales.csv,дубль строки,store=101 product=90089 date=2026-05-06
+sales.csv,дубль строки,store=105 product=90055 date=2026-03-03
+sales.csv,дубль строки,store=103 product=90039 date=2026-03-28
+sales.csv,дубль строки,store=105 product=90049 date=2026-03-22
+sales.csv,дубль строки,store=102 product=90058 date=2026-04-24
+sales.csv,дубль строки,store=101 product=90114 date=2026-03-10
+sales.csv,дубль строки,store=101 product=90110 date=2026-04-02
+sales.csv,дубль строки,store=103 product=90004 date=2026-03-09
+sales.csv,дубль строки,store=102 product=90045 date=2026-03-27
+sales.csv,дубль строки,store=104 product=90047 date=2026-05-10
+sales.csv,дубль строки,store=105 product=90002 date=2026-03-08
+sales.csv,дубль строки,store=101 product=90092 date=2026-04-16
+sales.csv,дубль строки,store=103 product=90074 date=2026-04-25
+sales.csv,дубль строки,store=104 product=90110 date=2026-05-09
+sales.csv,дубль строки,store=103 product=90068 date=2026-03-12
+sales.csv,дубль строки,store=101 product=90034 date=2026-04-30
+sales.csv,дубль строки,store=101 product=90076 date=2026-05-07
+sales.csv,дубль строки,store=103 product=90075 date=2026-03-15
+sales.csv,дубль строки,store=101 product=90109 date=2026-04-19
+sales.csv,дубль строки,store=105 product=90051 date=2026-04-25
+sales.csv,дубль строки,store=105 product=90080 date=2026-05-09
+sales.csv,дубль строки,store=103 product=90110 date=2026-05-04
+sales.csv,дубль строки,store=101 product=90086 date=2026-05-10
+sales.csv,дубль строки,store=105 product=90025 date=2026-03-30
+sales.csv,дубль строки,store=101 product=90017 date=2026-04-24
+sales.csv,дубль строки,store=101 product=90115 date=2026-04-23
+sales.csv,дубль строки,store=101 product=90119 date=2026-03-29
+sales.csv,дубль строки,store=101 product=90025 date=2026-03-29
+sales.csv,дубль строки,store=104 product=90056 date=2026-03-31
+sales.csv,дубль строки,store=102 product=90051 date=2026-04-20
+sales.csv,дубль строки,store=103 product=90047 date=2026-04-25
+sales.csv,дубль строки,store=104 product=90047 date=2026-05-01
+sales.csv,дубль строки,store=101 product=90018 date=2026-04-19
+sales.csv,дубль строки,store=104 product=90047 date=2026-05-05
+sales.csv,дубль строки,store=104 product=90116 date=2026-04-25
+sales.csv,дубль строки,store=103 product=90034 date=2026-04-26
+sales.csv,дубль строки,store=101 product=90054 date=2026-04-19
+sales.csv,дубль строки,store=101 product=90073 date=2026-04-12
+sales.csv,дубль строки,store=105 product=90117 date=2026-03-22
+sales.csv,дубль строки,store=103 product=90020 date=2026-04-11
+sales.csv,дубль строки,store=101 product=90062 date=2026-04-19
+sales.csv,дубль строки,store=104 product=90015 date=2026-04-14
+sales.csv,дубль строки,store=104 product=90109 date=2026-03-04
+sales.csv,дубль строки,store=104 product=90021 date=2026-04-02
+sales.csv,дубль строки,store=105 product=90097 date=2026-04-13
+sales.csv,дубль строки,store=101 product=90029 date=2026-03-09
+sales.csv,дубль строки,store=102 product=90072 date=2026-04-20
+sales.csv,дубль строки,store=101 product=90070 date=2026-03-22
+sales.csv,дубль строки,store=101 product=90105 date=2026-03-15
+sales.csv,дубль строки,store=103 product=90072 date=2026-05-16
+sales.csv,дубль строки,store=105 product=90044 date=2026-04-14
+sales.csv,дубль строки,store=104 product=90053 date=2026-05-16
+sales.csv,дубль строки,store=101 product=90079 date=2026-03-18
+sales.csv,дубль строки,store=101 product=90089 date=2026-04-21
+sales.csv,дубль строки,store=101 product=90046 date=2026-03-21
+sales.csv,дубль строки,store=105 product=90044 date=2026-03-29
+sales.csv,дубль строки,store=105 product=90081 date=2026-03-20
+sales.csv,дубль строки,store=101 product=90076 date=2026-03-18
+sales.csv,дубль строки,store=101 product=90083 date=2026-03-07
+sales.csv,дубль строки,store=102 product=90034 date=2026-03-21
+sales.csv,дубль строки,store=105 product=90007 date=2026-05-08
+sales.csv,дубль строки,store=104 product=90088 date=2026-04-12
+sales.csv,дубль строки,store=102 product=90017 date=2026-05-03
+sales.csv,дубль строки,store=104 product=90037 date=2026-04-26
+sales.csv,дубль строки,store=104 product=90056 date=2026-05-09
+sales.csv,дубль строки,store=105 product=90080 date=2026-03-23
+sales.csv,дубль строки,store=104 product=90004 date=2026-03-20
+sales.csv,дубль строки,store=105 product=90039 date=2026-03-26
+sales.csv,дубль строки,store=103 product=90110 date=2026-05-13
+sales.csv,дубль строки,store=104 product=90072 date=2026-04-18
+sales.csv,дубль строки,store=101 product=90110 date=2026-03-27
+sales.csv,дубль строки,store=101 product=90019 date=2026-05-15
+sales.csv,дубль строки,store=104 product=90016 date=2026-03-04
+sales.csv,дубль строки,store=105 product=90119 date=2026-03-20
+sales.csv,дубль строки,store=105 product=90081 date=2026-03-30
+sales.csv,дубль строки,store=104 product=90019 date=2026-05-10
+sales.csv,дубль строки,store=103 product=90085 date=2026-05-19
+sales.csv,дубль строки,store=102 product=90088 date=2026-05-12
+sales.csv,дубль строки,store=102 product=90045 date=2026-05-13
+sales.csv,дубль строки,store=101 product=90067 date=2026-03-27
+sales.csv,дубль строки,store=101 product=90047 date=2026-03-22
+sales.csv,дубль строки,store=104 product=90085 date=2026-05-18
+sales.csv,дубль строки,store=104 product=90051 date=2026-04-05
+sales.csv,дубль строки,store=102 product=90112 date=2026-03-25
+sales.csv,дубль строки,store=102 product=90029 date=2026-04-26
+sales.csv,дубль строки,store=104 product=90033 date=2026-05-11
+sales.csv,дубль строки,store=101 product=90016 date=2026-04-15
+sales.csv,дубль строки,store=101 product=90090 date=2026-05-12
+sales.csv,дубль строки,store=104 product=90011 date=2026-04-16
+sales.csv,дубль строки,store=104 product=90014 date=2026-03-03
+sales.csv,дубль строки,store=105 product=90118 date=2026-05-10
+sales.csv,дубль строки,store=105 product=90037 date=2026-05-17
+sales.csv,дубль строки,store=103 product=90104 date=2026-04-10
+sales.csv,дубль строки,store=104 product=90033 date=2026-03-25
+sales.csv,дубль строки,store=105 product=90092 date=2026-03-28
+sales.csv,дубль строки,store=105 product=90013 date=2026-05-02
+sales.csv,дубль строки,store=104 product=90010 date=2026-05-26
+sales.csv,дубль строки,store=104 product=90046 date=2026-03-08
+sales.csv,дубль строки,store=102 product=90080 date=2026-05-16
+sales.csv,дубль строки,store=103 product=90119 date=2026-03-27
+sales.csv,дубль строки,store=102 product=90119 date=2026-05-09
+sales.csv,дубль строки,store=104 product=90074 date=2026-05-21
+sales.csv,дубль строки,store=103 product=90091 date=2026-04-06
+sales.csv,дубль строки,store=104 product=90041 date=2026-03-16
+sales.csv,дубль строки,store=103 product=90119 date=2026-04-12
+sales.csv,дубль строки,store=102 product=90086 date=2026-05-13
+sales.csv,дубль строки,store=104 product=90089 date=2026-03-30
+sales.csv,пропуск qty/revenue,store=101 product=90101 date=2026-04-19
+sales.csv,пропуск qty/revenue,store=104 product=90024 date=2026-03-24
+sales.csv,пропуск qty/revenue,store=102 product=90115 date=2026-03-29
+sales.csv,пропуск qty/revenue,store=104 product=90032 date=2026-05-11
+sales.csv,пропуск qty/revenue,store=101 product=90002 date=2026-05-02
+sales.csv,пропуск qty/revenue,store=101 product=90084 date=2026-04-12
+sales.csv,пропуск qty/revenue,store=105 product=90113 date=2026-05-02
+sales.csv,пропуск qty/revenue,store=102 product=90043 date=2026-04-20
+sales.csv,пропуск qty/revenue,store=101 product=90099 date=2026-04-04
+sales.csv,пропуск qty/revenue,store=105 product=90017 date=2026-03-07
+sales.csv,пропуск qty/revenue,store=103 product=90115 date=2026-05-11
+sales.csv,пропуск qty/revenue,store=104 product=90089 date=2026-04-22
+sales.csv,пропуск qty/revenue,store=101 product=90029 date=2026-03-13
+sales.csv,пропуск qty/revenue,store=105 product=90027 date=2026-03-28
+sales.csv,пропуск qty/revenue,store=103 product=90112 date=2026-03-31
+sales.csv,пропуск qty/revenue,store=103 product=90022 date=2026-04-28
+sales.csv,пропуск qty/revenue,store=103 product=90102 date=2026-04-15
+sales.csv,пропуск qty/revenue,store=105 product=90033 date=2026-03-05
+sales.csv,пропуск qty/revenue,store=103 product=90074 date=2026-05-21
+sales.csv,пропуск qty/revenue,store=105 product=90035 date=2026-05-27
+sales.csv,пропуск qty/revenue,store=104 product=90041 date=2026-04-30
+sales.csv,пропуск qty/revenue,store=105 product=90086 date=2026-03-01
+sales.csv,пропуск qty/revenue,store=105 product=90089 date=2026-05-17
+sales.csv,пропуск qty/revenue,store=103 product=90085 date=2026-04-17
+sales.csv,пропуск qty/revenue,store=103 product=90069 date=2026-03-04
+sales.csv,пропуск qty/revenue,store=103 product=90011 date=2026-04-16
+sales.csv,пропуск qty/revenue,store=105 product=90088 date=2026-05-16
+sales.csv,пропуск qty/revenue,store=104 product=90023 date=2026-03-15
+sales.csv,пропуск qty/revenue,store=102 product=90081 date=2026-05-22
+sales.csv,пропуск qty/revenue,store=103 product=90056 date=2026-04-06
+sales.csv,пропуск qty/revenue,store=105 product=90048 date=2026-05-04
+sales.csv,пропуск qty/revenue,store=105 product=90047 date=2026-04-03
+sales.csv,пропуск qty/revenue,store=102 product=90051 date=2026-05-03
+sales.csv,пропуск qty/revenue,store=101 product=90120 date=2026-04-27
+sales.csv,пропуск qty/revenue,store=103 product=90103 date=2026-03-23
+sales.csv,пропуск qty/revenue,store=103 product=90041 date=2026-03-04
+sales.csv,пропуск qty/revenue,store=103 product=90074 date=2026-04-21
+sales.csv,пропуск qty/revenue,store=104 product=90089 date=2026-04-30
+sales.csv,пропуск qty/revenue,store=103 product=90089 date=2026-05-23
+sales.csv,пропуск qty/revenue,store=103 product=90031 date=2026-03-29
+sales.csv,пропуск qty/revenue,store=104 product=90091 date=2026-05-04
+sales.csv,пропуск qty/revenue,store=103 product=90101 date=2026-05-27
+sales.csv,пропуск qty/revenue,store=103 product=90057 date=2026-03-19
+sales.csv,пропуск qty/revenue,store=104 product=90091 date=2026-05-10
+sales.csv,пропуск qty/revenue,store=101 product=90089 date=2026-05-10
+sales.csv,пропуск qty/revenue,store=102 product=90081 date=2026-03-15
+sales.csv,пропуск qty/revenue,store=104 product=90093 date=2026-04-30
+sales.csv,пропуск qty/revenue,store=101 product=90099 date=2026-04-12
+sales.csv,пропуск qty/revenue,store=104 product=90001 date=2026-04-02
+sales.csv,пропуск qty/revenue,store=104 product=90036 date=2026-03-26
+sales.csv,пропуск qty/revenue,store=105 product=90012 date=2026-03-25
+sales.csv,пропуск qty/revenue,store=105 product=90004 date=2026-05-18
+sales.csv,пропуск qty/revenue,store=101 product=90050 date=2026-05-02
+sales.csv,пропуск qty/revenue,store=103 product=90053 date=2026-05-23
+sales.csv,пропуск qty/revenue,store=103 product=90031 date=2026-05-19
+sales.csv,пропуск qty/revenue,store=103 product=90007 date=2026-05-09
+sales.csv,пропуск qty/revenue,store=104 product=90100 date=2026-04-24
+sales.csv,пропуск qty/revenue,store=105 product=90015 date=2026-03-29
+sales.csv,пропуск qty/revenue,store=101 product=90068 date=2026-04-28
+sales.csv,пропуск qty/revenue,store=104 product=90023 date=2026-05-14
+sales.csv,пропуск qty/revenue,store=103 product=90112 date=2026-03-06
+sales.csv,пропуск qty/revenue,store=103 product=90037 date=2026-03-21
+sales.csv,пропуск qty/revenue,store=103 product=90034 date=2026-04-14
+sales.csv,пропуск qty/revenue,store=105 product=90090 date=2026-05-06
+sales.csv,пропуск qty/revenue,store=101 product=90102 date=2026-05-20
+sales.csv,пропуск qty/revenue,store=105 product=90005 date=2026-04-17
+sales.csv,пропуск qty/revenue,store=105 product=90001 date=2026-04-18
+sales.csv,пропуск qty/revenue,store=101 product=90108 date=2026-05-16
+sales.csv,пропуск qty/revenue,store=103 product=90115 date=2026-05-22
+sales.csv,пропуск qty/revenue,store=103 product=90030 date=2026-05-25
+sales.csv,пропуск qty/revenue,store=103 product=90065 date=2026-04-25
+sales.csv,пропуск qty/revenue,store=105 product=90008 date=2026-03-18
+sales.csv,пропуск qty/revenue,store=105 product=90085 date=2026-03-23
+sales.csv,пропуск qty/revenue,store=105 product=90062 date=2026-05-02
+sales.csv,пропуск qty/revenue,store=105 product=90002 date=2026-04-15
+sales.csv,пропуск qty/revenue,store=103 product=90072 date=2026-03-15
+sales.csv,пропуск qty/revenue,store=104 product=90017 date=2026-04-04
+sales.csv,пропуск qty/revenue,store=101 product=90021 date=2026-05-26
+sales.csv,пропуск qty/revenue,store=102 product=90036 date=2026-03-17
+sales.csv,пропуск qty/revenue,store=102 product=90038 date=2026-04-13
+sales.csv,пропуск qty/revenue,store=103 product=90079 date=2026-05-16
+sales.csv,пропуск qty/revenue,store=104 product=90052 date=2026-03-15
+sales.csv,пропуск qty/revenue,store=104 product=90089 date=2026-04-12
+sales.csv,пропуск qty/revenue,store=101 product=90080 date=2026-05-12
+sales.csv,пропуск qty/revenue,store=105 product=90008 date=2026-05-20
+sales.csv,пропуск qty/revenue,store=102 product=90088 date=2026-03-07
+sales.csv,пропуск qty/revenue,store=105 product=90116 date=2026-05-10
+sales.csv,пропуск qty/revenue,store=104 product=90092 date=2026-03-04
+sales.csv,пропуск qty/revenue,store=103 product=90051 date=2026-04-09
+sales.csv,пропуск qty/revenue,store=103 product=90106 date=2026-05-25
+sales.csv,пропуск qty/revenue,store=102 product=90102 date=2026-03-15
+sales.csv,пропуск qty/revenue,store=105 product=90119 date=2026-04-27
+sales.csv,пропуск qty/revenue,store=101 product=90089 date=2026-05-26
+sales.csv,пропуск qty/revenue,store=102 product=90044 date=2026-04-01
+sales.csv,пропуск qty/revenue,store=104 product=90104 date=2026-03-21
+sales.csv,пропуск qty/revenue,store=105 product=90040 date=2026-03-05
+sales.csv,пропуск qty/revenue,store=103 product=90111 date=2026-05-02
+sales.csv,пропуск qty/revenue,store=103 product=90118 date=2026-05-09
+sales.csv,пропуск qty/revenue,store=105 product=90015 date=2026-03-20
+sales.csv,пропуск qty/revenue,store=104 product=90059 date=2026-03-18
+sales.csv,пропуск qty/revenue,store=105 product=90114 date=2026-03-15
+sales.csv,пропуск qty/revenue,store=103 product=90118 date=2026-04-23
+sales.csv,пропуск qty/revenue,store=102 product=90029 date=2026-04-22
+sales.csv,пропуск qty/revenue,store=102 product=90018 date=2026-05-24
+sales.csv,пропуск qty/revenue,store=102 product=90048 date=2026-03-02
+sales.csv,пропуск qty/revenue,store=102 product=90084 date=2026-03-23
+sales.csv,пропуск qty/revenue,store=103 product=90048 date=2026-03-26
+sales.csv,пропуск qty/revenue,store=103 product=90094 date=2026-04-12
+sales.csv,пропуск qty/revenue,store=104 product=90077 date=2026-04-12
+sales.csv,пропуск qty/revenue,store=101 product=90084 date=2026-03-06
+sales.csv,пропуск qty/revenue,store=103 product=90011 date=2026-03-05
+sales.csv,пропуск qty/revenue,store=105 product=90117 date=2026-03-04
+sales.csv,пропуск qty/revenue,store=101 product=90032 date=2026-04-06
+sales.csv,пропуск qty/revenue,store=104 product=90001 date=2026-05-10
+sales.csv,пропуск qty/revenue,store=102 product=90037 date=2026-05-24
+sales.csv,пропуск qty/revenue,store=103 product=90089 date=2026-04-12
+sales.csv,пропуск qty/revenue,store=104 product=90114 date=2026-04-15
+sales.csv,пропуск qty/revenue,store=103 product=90009 date=2026-03-30
+sales.csv,пропуск qty/revenue,store=102 product=90017 date=2026-03-10
+sales.csv,пропуск qty/revenue,store=105 product=90065 date=2026-03-27
+sales.csv,пропуск qty/revenue,store=102 product=90058 date=2026-04-24
+sales.csv,пропуск qty/revenue,store=103 product=90039 date=2026-05-16
+sales.csv,пропуск qty/revenue,store=103 product=90002 date=2026-05-08
+sales.csv,пропуск qty/revenue,store=105 product=90092 date=2026-03-03
+sales.csv,пропуск qty/revenue,store=104 product=90005 date=2026-05-18
+sales.csv,пропуск qty/revenue,store=103 product=90078 date=2026-05-02
+sales.csv,пропуск qty/revenue,store=105 product=90017 date=2026-05-03
+sales.csv,пропуск qty/revenue,store=104 product=90063 date=2026-04-22
+sales.csv,пропуск qty/revenue,store=102 product=90022 date=2026-03-11
+sales.csv,пропуск qty/revenue,store=104 product=90088 date=2026-04-14
+sales.csv,пропуск qty/revenue,store=104 product=90011 date=2026-04-23
+sales.csv,пропуск qty/revenue,store=104 product=90096 date=2026-03-26
+sales.csv,пропуск qty/revenue,store=103 product=90075 date=2026-03-10
+sales.csv,пропуск qty/revenue,store=104 product=90051 date=2026-03-14
+sales.csv,пропуск qty/revenue,store=102 product=90077 date=2026-03-19
+sales.csv,пропуск qty/revenue,store=102 product=90113 date=2026-04-16
+sales.csv,пропуск qty/revenue,store=103 product=90081 date=2026-04-09
+sales.csv,пропуск qty/revenue,store=102 product=90112 date=2026-05-03
+sales.csv,пропуск qty/revenue,store=101 product=90051 date=2026-04-23
+sales.csv,пропуск qty/revenue,store=105 product=90061 date=2026-03-04
+sales.csv,пропуск qty/revenue,store=104 product=90038 date=2026-04-21
+sales.csv,пропуск qty/revenue,store=103 product=90115 date=2026-03-29
+sales.csv,пропуск qty/revenue,store=103 product=90016 date=2026-03-24
+sales.csv,пропуск qty/revenue,store=102 product=90044 date=2026-05-17
+sales.csv,пропуск qty/revenue,store=101 product=90051 date=2026-04-18
+sales.csv,пропуск qty/revenue,store=102 product=90024 date=2026-04-28
+batches.csv,срок годности раньше поступления,batch=B-104-90039-00010
+batches.csv,срок годности раньше поступления,batch=B-103-90071-00001
+batches.csv,срок годности раньше поступления,batch=B-105-90119-00030
+batches.csv,срок годности раньше поступления,batch=B-104-90110-00001
+batches.csv,срок годности раньше поступления,batch=B-105-90101-00001
+batches.csv,срок годности раньше поступления,batch=B-105-90093-00029
+batches.csv,срок годности раньше поступления,batch=B-102-90119-00026
+batches.csv,срок годности раньше поступления,batch=B-102-90035-00021
+batches.csv,срок годности раньше поступления,batch=B-101-90079-00003
+batches.csv,срок годности раньше поступления,batch=B-102-90032-00007
+batches.csv,срок годности раньше поступления,batch=B-105-90011-00023
+batches.csv,срок годности раньше поступления,batch=B-101-90073-00010
+batches.csv,срок годности раньше поступления,batch=B-101-90074-00038
+batches.csv,срок годности раньше поступления,batch=B-101-90106-00010
+batches.csv,срок годности раньше поступления,batch=B-103-90037-00015
+batches.csv,срок годности раньше поступления,batch=B-101-90052-00014
+batches.csv,срок годности раньше поступления,batch=B-103-90074-00032
+batches.csv,срок годности раньше поступления,batch=B-103-90039-00011
+batches.csv,срок годности раньше поступления,batch=B-101-90021-00020
+batches.csv,срок годности раньше поступления,batch=B-101-90095-00019
+batches.csv,срок годности раньше поступления,batch=B-104-90003-00008
+batches.csv,срок годности раньше поступления,batch=B-103-90075-00008
+batches.csv,срок годности раньше поступления,batch=B-101-90050-00012
+batches.csv,срок годности раньше поступления,batch=B-101-90115-00011
+batches.csv,срок годности раньше поступления,batch=B-103-90071-00012
+batches.csv,срок годности раньше поступления,batch=B-104-90030-00001
+batches.csv,срок годности раньше поступления,batch=B-105-90087-00003
+batches.csv,срок годности раньше поступления,batch=B-101-90085-00003
+batches.csv,срок годности раньше поступления,batch=B-104-90038-00008
+batches.csv,срок годности раньше поступления,batch=B-105-90033-00003
+batches.csv,срок годности раньше поступления,batch=B-101-90008-00016
+batches.csv,срок годности раньше поступления,batch=B-104-90101-00013
+batches.csv,срок годности раньше поступления,batch=B-102-90101-00006
+batches.csv,срок годности раньше поступления,batch=B-102-90056-00023
+batches.csv,срок годности раньше поступления,batch=B-105-90108-00026
+batches.csv,срок годности раньше поступления,batch=B-104-90075-00013
+batches.csv,срок годности раньше поступления,batch=B-101-90078-00014
+batches.csv,срок годности раньше поступления,batch=B-105-90085-00003
+batches.csv,срок годности раньше поступления,batch=B-101-90039-00001
+batches.csv,срок годности раньше поступления,batch=B-102-90073-00014
+batches.csv,срок годности раньше поступления,batch=B-101-90058-00004
+batches.csv,срок годности раньше поступления,batch=B-105-90074-00024
+batches.csv,срок годности раньше поступления,batch=B-103-90097-00003
+batches.csv,срок годности раньше поступления,batch=B-104-90024-00008
+batches.csv,срок годности раньше поступления,batch=B-103-90057-00004
+batches.csv,срок годности раньше поступления,batch=B-103-90114-00027
+batches.csv,срок годности раньше поступления,batch=B-105-90078-00011
+batches.csv,срок годности раньше поступления,batch=B-102-90016-00022
+batches.csv,срок годности раньше поступления,batch=B-105-90046-00026
+batches.csv,срок годности раньше поступления,batch=B-104-90056-00022
+batches.csv,срок годности раньше поступления,batch=B-105-90042-00015
+batches.csv,срок годности раньше поступления,batch=B-103-90056-00024
+batches.csv,срок годности раньше поступления,batch=B-102-90043-00015
+batches.csv,срок годности раньше поступления,batch=B-102-90029-00020
+batches.csv,срок годности раньше поступления,batch=B-103-90055-00004
+batches.csv,пропуск received_at,batch=B-104-90028-00006
+batches.csv,пропуск received_at,batch=B-104-90045-00013
+batches.csv,пропуск received_at,batch=B-101-90021-00009
+batches.csv,пропуск received_at,batch=B-104-90005-00015
+batches.csv,пропуск received_at,batch=B-101-90023-00014
+batches.csv,пропуск received_at,batch=B-105-90057-00013
+batches.csv,пропуск received_at,batch=B-104-90022-00012
+batches.csv,пропуск received_at,batch=B-105-90031-00011
+batches.csv,пропуск received_at,batch=B-102-90006-00006
+batches.csv,пропуск received_at,batch=B-102-90093-00018
+batches.csv,пропуск received_at,batch=B-105-90090-00008
+batches.csv,пропуск received_at,batch=B-101-90073-00026
+batches.csv,пропуск received_at,batch=B-102-90080-00016
+batches.csv,пропуск received_at,batch=B-101-90079-00007
+batches.csv,пропуск received_at,batch=B-105-90011-00006
+batches.csv,пропуск received_at,batch=B-101-90081-00015
+batches.csv,пропуск received_at,batch=B-102-90094-00007
+batches.csv,пропуск received_at,batch=B-104-90014-00012
+batches.csv,пропуск received_at,batch=B-103-90075-00001
+batches.csv,пропуск received_at,batch=B-103-90046-00033
+batches.csv,пропуск received_at,batch=B-105-90091-00017
+batches.csv,пропуск received_at,batch=B-105-90085-00010
+batches.csv,пропуск received_at,batch=B-105-90067-00018
+batches.csv,пропуск received_at,batch=B-103-90119-00025
+batches.csv,пропуск received_at,batch=B-101-90094-00002
+batches.csv,пропуск received_at,batch=B-101-90112-00018
+batches.csv,пропуск received_at,batch=B-105-90115-00007
+batches.csv,пропуск received_at,batch=B-103-90021-00038
+batches.csv,пропуск received_at,batch=B-102-90077-00003
+batches.csv,пропуск received_at,batch=B-105-90008-00021
+batches.csv,пропуск received_at,batch=B-103-90108-00017
+batches.csv,пропуск received_at,batch=B-101-90084-00010
+batches.csv,пропуск received_at,batch=B-101-90120-00019
+batches.csv,пропуск received_at,batch=B-105-90046-00021
+batches.csv,пропуск received_at,batch=B-101-90082-00012
+batches.csv,пропуск received_at,batch=B-102-90045-00003
+batches.csv,пропуск received_at,batch=B-101-90007-00006
+batches.csv,пропуск received_at,batch=B-104-90027-00008
+batches.csv,пропуск received_at,batch=B-105-90002-00037
+stock_batches.csv,отрицательный остаток,batch=B-104-90061-00009 date=2026-04-23
+stock_batches.csv,отрицательный остаток,batch=B-105-90049-00013 date=2026-04-27
+stock_batches.csv,отрицательный остаток,batch=B-105-90093-00009 date=2026-03-27
+stock_batches.csv,отрицательный остаток,batch=B-101-90068-00009 date=2026-04-30
+stock_batches.csv,отрицательный остаток,batch=B-101-90023-00010 date=2026-04-23
+stock_batches.csv,отрицательный остаток,batch=B-105-90048-00007 date=2026-04-28
+stock_batches.csv,отрицательный остаток,batch=B-105-90087-00002 date=2026-03-17
+stock_batches.csv,отрицательный остаток,batch=B-105-90050-00007 date=2026-03-21
+stock_batches.csv,отрицательный остаток,batch=B-105-90029-00012 date=2026-04-15
+stock_batches.csv,отрицательный остаток,batch=B-102-90022-00023 date=2026-05-12
+stock_batches.csv,отрицательный остаток,batch=B-103-90079-00014 date=2026-05-29
+stock_batches.csv,отрицательный остаток,batch=B-104-90103-00010 date=2026-05-06
+stock_batches.csv,отрицательный остаток,batch=B-103-90012-00004 date=2026-03-22
+stock_batches.csv,отрицательный остаток,batch=B-103-90020-00004 date=2026-03-25
+stock_batches.csv,отрицательный остаток,batch=B-102-90118-00009 date=2026-05-13
+stock_batches.csv,отрицательный остаток,batch=B-105-90099-00016 date=2026-05-27
+stock_batches.csv,отрицательный остаток,batch=B-101-90106-00009 date=2026-04-25
+stock_batches.csv,отрицательный остаток,batch=B-105-90009-00005 date=2026-04-02
+stock_batches.csv,отрицательный остаток,batch=B-105-90001-00004 date=2026-04-06
+stock_batches.csv,отрицательный остаток,batch=B-105-90079-00005 date=2026-04-12
+stock_batches.csv,отрицательный остаток,batch=B-105-90039-00011 date=2026-03-26
+stock_batches.csv,отрицательный остаток,batch=B-101-90061-00003 date=2026-03-14
+stock_batches.csv,отрицательный остаток,batch=B-105-90108-00008 date=2026-03-26
+stock_batches.csv,отрицательный остаток,batch=B-102-90065-00013 date=2026-05-28
+stock_batches.csv,отрицательный остаток,batch=B-102-90116-00001 date=2026-03-09
+stock_batches.csv,отрицательный остаток,batch=B-103-90116-00003 date=2026-03-20
+stock_batches.csv,отрицательный остаток,batch=B-101-90089-00007 date=2026-04-07
+stock_batches.csv,отрицательный остаток,batch=B-102-90035-00005 date=2026-03-14
+stock_batches.csv,отрицательный остаток,batch=B-101-90077-00001 date=2026-03-01
+stock_batches.csv,отрицательный остаток,batch=B-101-90097-00014 date=2026-05-26
+stock_batches.csv,отрицательный остаток,batch=B-104-90112-00005 date=2026-04-03
+stock_batches.csv,отрицательный остаток,batch=B-105-90005-00010 date=2026-04-10
+stock_batches.csv,отрицательный остаток,batch=B-103-90117-00004 date=2026-04-03
+stock_batches.csv,отрицательный остаток,batch=B-101-90090-00004 date=2026-04-15
+stock_batches.csv,отрицательный остаток,batch=B-105-90097-00002 date=2026-03-17
+stock_batches.csv,отрицательный остаток,batch=B-101-90075-00016 date=2026-05-11
+stock_batches.csv,отрицательный остаток,batch=B-102-90092-00014 date=2026-05-17
+stock_batches.csv,отрицательный остаток,batch=B-102-90050-00004 date=2026-03-22
+stock_batches.csv,отрицательный остаток,batch=B-101-90024-00013 date=2026-05-23
+stock_batches.csv,отрицательный остаток,batch=B-101-90047-00015 date=2026-04-16
+stock_batches.csv,отрицательный остаток,batch=B-101-90010-00003 date=2026-03-15
+stock_batches.csv,отрицательный остаток,batch=B-101-90074-00017 date=2026-04-04
+stock_batches.csv,отрицательный остаток,batch=B-102-90101-00015 date=2026-05-03
+stock_batches.csv,отрицательный остаток,batch=B-104-90071-00006 date=2026-04-03
+stock_batches.csv,отрицательный остаток,batch=B-104-90061-00012 date=2026-05-08
+stock_batches.csv,отрицательный остаток,batch=B-105-90008-00002 date=2026-03-04
+stock_batches.csv,отрицательный остаток,batch=B-105-90042-00013 date=2026-04-18
+stock_batches.csv,отрицательный остаток,batch=B-105-90010-00012 date=2026-05-16
+stock_batches.csv,отрицательный остаток,batch=B-105-90093-00022 date=2026-05-09
+stock_batches.csv,отрицательный остаток,batch=B-102-90105-00012 date=2026-05-16
+stock_batches.csv,отрицательный остаток,batch=B-101-90023-00015 date=2026-05-15
+stock_batches.csv,отрицательный остаток,batch=B-101-90087-00003 date=2026-03-18
+stock_batches.csv,отрицательный остаток,batch=B-102-90055-00006 date=2026-04-30
+stock_batches.csv,отрицательный остаток,batch=B-105-90028-00005 date=2026-04-04
+stock_batches.csv,отрицательный остаток,batch=B-103-90036-00018 date=2026-05-12
+stock_batches.csv,отрицательный остаток,batch=B-102-90018-00002 date=2026-03-12
+stock_batches.csv,отрицательный остаток,batch=B-103-90112-00011 date=2026-04-22
+stock_batches.csv,отрицательный остаток,batch=B-103-90105-00006 date=2026-04-22
+stock_batches.csv,отрицательный остаток,batch=B-104-90063-00011 date=2026-05-23
+stock_batches.csv,отрицательный остаток,batch=B-105-90032-00014 date=2026-05-25
+stock_batches.csv,отрицательный остаток,batch=B-102-90092-00015 date=2026-05-23
+stock_batches.csv,отрицательный остаток,batch=B-104-90024-00007 date=2026-05-07
+stock_batches.csv,отрицательный остаток,batch=B-105-90004-00002 date=2026-03-07
+stock_batches.csv,отрицательный остаток,batch=B-105-90047-00011 date=2026-04-12
+stock_batches.csv,отрицательный остаток,batch=B-103-90083-00011 date=2026-05-21
+stock_batches.csv,отрицательный остаток,batch=B-101-90009-00010 date=2026-05-10
+stock_batches.csv,отрицательный остаток,batch=B-104-90043-00016 date=2026-04-18
+stock_batches.csv,отрицательный остаток,batch=B-104-90112-00006 date=2026-04-06
+stock_batches.csv,отрицательный остаток,batch=B-101-90006-00002 date=2026-03-08
+stock_batches.csv,отрицательный остаток,batch=B-104-90040-00015 date=2026-04-18
+stock_batches.csv,отрицательный остаток,batch=B-105-90065-00012 date=2026-05-04
+stock_batches.csv,отрицательный остаток,batch=B-105-90027-00003 date=2026-03-19
+stock_batches.csv,отрицательный остаток,batch=B-104-90082-00008 date=2026-05-18
+stock_batches.csv,отрицательный остаток,batch=B-105-90049-00011 date=2026-04-14
+stock_batches.csv,отрицательный остаток,batch=B-101-90028-00008 date=2026-04-14
+stock_batches.csv,отрицательный остаток,batch=B-104-90006-00001 date=2026-03-06
+stock_batches.csv,отрицательный остаток,batch=B-102-90109-00004 date=2026-03-25
+stock_batches.csv,отрицательный остаток,batch=B-102-90040-00012 date=2026-04-17
+stock_batches.csv,отрицательный остаток,batch=B-104-90039-00015 date=2026-05-02
+stock_batches.csv,отрицательный остаток,batch=B-101-90032-00007 date=2026-04-18
+stock_batches.csv,отрицательный остаток,batch=B-101-90022-00026 date=2026-05-17
+stock_batches.csv,отрицательный остаток,batch=B-101-90081-00004 date=2026-03-18
+stock_batches.csv,отрицательный остаток,batch=B-101-90047-00020 date=2026-04-27
+stock_batches.csv,отрицательный остаток,batch=B-101-90065-00011 date=2026-05-11
+stock_batches.csv,отрицательный остаток,batch=B-102-90100-00002 date=2026-03-18
+stock_batches.csv,отрицательный остаток,batch=B-101-90044-00008 date=2026-04-07
+stock_batches.csv,отрицательный остаток,batch=B-103-90074-00017 date=2026-04-04
+stock_batches.csv,отрицательный остаток,batch=B-105-90100-00004 date=2026-04-01
+stock_batches.csv,отрицательный остаток,batch=B-102-90006-00015 date=2026-05-19
+stock_batches.csv,отрицательный остаток,batch=B-105-90107-00015 date=2026-05-21
+stock_batches.csv,отрицательный остаток,batch=B-105-90006-00005 date=2026-03-23
+stock_batches.csv,отрицательный остаток,batch=B-101-90098-00007 date=2026-04-29
+stock_batches.csv,отрицательный остаток,batch=B-105-90068-00007 date=2026-05-05
+stock_batches.csv,отрицательный остаток,batch=B-105-90011-00011 date=2026-04-15
+stock_batches.csv,отрицательный остаток,batch=B-104-90072-00002 date=2026-03-15
+stock_batches.csv,отрицательный остаток,batch=B-105-90102-00008 date=2026-04-26
+stock_batches.csv,отрицательный остаток,batch=B-105-90025-00030 date=2026-05-28
+stock_batches.csv,отрицательный остаток,batch=B-104-90103-00013 date=2026-05-27
+stock_batches.csv,отрицательный остаток,batch=B-103-90089-00009 date=2026-04-16
+stock_batches.csv,отрицательный остаток,batch=B-101-90033-00010 date=2026-05-27
+stock_batches.csv,отрицательный остаток,batch=B-105-90004-00016 date=2026-05-17
+stock_batches.csv,отрицательный остаток,batch=B-105-90007-00010 date=2026-05-16
+stock_batches.csv,отрицательный остаток,batch=B-105-90044-00017 date=2026-05-25
+stock_batches.csv,отрицательный остаток,batch=B-105-90008-00023 date=2026-04-16
+stock_batches.csv,отрицательный остаток,batch=B-104-90087-00013 date=2026-05-20
+stock_batches.csv,отрицательный остаток,batch=B-104-90029-00038 date=2026-05-16
+stock_batches.csv,отрицательный остаток,batch=B-101-90087-00001 date=2026-03-03
+stock_batches.csv,отрицательный остаток,batch=B-104-90106-00005 date=2026-03-29
+stock_batches.csv,отрицательный остаток,batch=B-105-90008-00042 date=2026-05-27
+stock_batches.csv,отрицательный остаток,batch=B-104-90104-00028 date=2026-04-27
+stock_batches.csv,отрицательный остаток,batch=B-104-90043-00013 date=2026-04-14
+stock_batches.csv,отрицательный остаток,batch=B-101-90118-00009 date=2026-05-08
+stock_batches.csv,отрицательный остаток,batch=B-101-90036-00005 date=2026-03-10
+stock_batches.csv,отрицательный остаток,batch=B-103-90001-00014 date=2026-05-19
+stock_batches.csv,отрицательный остаток,batch=B-102-90015-00013 date=2026-05-23
+stock_batches.csv,отрицательный остаток,batch=B-101-90001-00005 date=2026-04-19
+stock_batches.csv,отрицательный остаток,batch=B-104-90056-00022 date=2026-05-11
+stock_batches.csv,отрицательный остаток,batch=B-105-90038-00011 date=2026-05-08
+stock_batches.csv,отрицательный остаток,batch=B-104-90104-00002 date=2026-03-06
+stock_batches.csv,отрицательный остаток,batch=B-104-90043-00005 date=2026-03-15
+stock_batches.csv,отрицательный остаток,batch=B-104-90024-00009 date=2026-05-23
+stock_batches.csv,отрицательный остаток,batch=B-101-90089-00009 date=2026-04-25
+stock_batches.csv,отрицательный остаток,batch=B-103-90040-00014 date=2026-04-26
+stock_batches.csv,отрицательный остаток,batch=B-102-90015-00013 date=2026-05-19
+stock_batches.csv,отрицательный остаток,batch=B-104-90016-00008 date=2026-04-15
+stock_batches.csv,отрицательный остаток,batch=B-101-90048-00010 date=2026-05-19
+stock_batches.csv,отрицательный остаток,batch=B-103-90113-00003 date=2026-03-24
+stock_batches.csv,отрицательный остаток,batch=B-103-90010-00012 date=2026-05-13
+stock_batches.csv,отрицательный остаток,batch=B-101-90092-00009 date=2026-04-20
+stock_batches.csv,отрицательный остаток,batch=B-101-90090-00001 date=2026-03-10
+stock_batches.csv,отрицательный остаток,batch=B-103-90015-00010 date=2026-05-18
+stock_batches.csv,отрицательный остаток,batch=B-105-90048-00003 date=2026-03-17
+stock_batches.csv,отрицательный остаток,batch=B-102-90102-00008 date=2026-04-25
+stock_batches.csv,отрицательный остаток,batch=B-104-90107-00001 date=2026-03-09
+stock_batches.csv,отрицательный остаток,batch=B-104-90058-00020 date=2026-04-30
+stock_batches.csv,отрицательный остаток,batch=B-105-90024-00003 date=2026-03-26
+stock_batches.csv,отрицательный остаток,batch=B-105-90107-00001 date=2026-03-03
+stock_batches.csv,отрицательный остаток,batch=B-105-90060-00001 date=2026-03-07
+stock_batches.csv,отрицательный остаток,batch=B-105-90087-00007 date=2026-04-18
+stock_batches.csv,отрицательный остаток,batch=B-102-90100-00007 date=2026-04-25
+stock_batches.csv,отрицательный остаток,batch=B-104-90024-00004 date=2026-04-09
+stock_batches.csv,отрицательный остаток,batch=B-104-90115-00010 date=2026-04-07
+stock_batches.csv,отрицательный остаток,batch=B-104-90038-00007 date=2026-05-03
+stock_batches.csv,отрицательный остаток,batch=B-104-90032-00005 date=2026-04-08
+stock_batches.csv,отрицательный остаток,batch=B-102-90058-00008 date=2026-03-24
+stock_batches.csv,отрицательный остаток,batch=B-102-90037-00013 date=2026-04-22
+stock_batches.csv,отрицательный остаток,batch=B-104-90067-00013 date=2026-04-11
+stock_batches.csv,отрицательный остаток,batch=B-101-90014-00012 date=2026-04-12
+stock_batches.csv,отрицательный остаток,batch=B-105-90038-00013 date=2026-05-26
+stock_batches.csv,отрицательный остаток,batch=B-102-90045-00016 date=2026-05-29
+stock_batches.csv,отрицательный остаток,batch=B-104-90046-00025 date=2026-04-21
+stock_batches.csv,отрицательный остаток,batch=B-102-90090-00005 date=2026-03-31
+stock_batches.csv,отрицательный остаток,batch=B-103-90021-00026 date=2026-04-21
+stock_batches.csv,отрицательный остаток,batch=B-104-90030-00010 date=2026-05-03
+stock_batches.csv,отрицательный остаток,batch=B-103-90018-00012 date=2026-05-23
+stock_batches.csv,отрицательный остаток,batch=B-102-90113-00009 date=2026-05-09
+stock_batches.csv,отрицательный остаток,batch=B-104-90018-00005 date=2026-04-09
+stock_batches.csv,отрицательный остаток,batch=B-102-90031-00012 date=2026-05-24
+stock_batches.csv,отрицательный остаток,batch=B-102-90021-00011 date=2026-04-15
+stock_batches.csv,отрицательный остаток,batch=B-105-90110-00024 date=2026-05-11
+stock_batches.csv,отрицательный остаток,batch=B-101-90115-00029 date=2026-05-25
+stock_batches.csv,отрицательный остаток,batch=B-103-90052-00024 date=2026-05-12
+stock_batches.csv,отрицательный остаток,batch=B-103-90096-00002 date=2026-03-10
+stock_batches.csv,отрицательный остаток,batch=B-105-90052-00007 date=2026-03-20
+stock_batches.csv,отрицательный остаток,batch=B-101-90087-00005 date=2026-04-04
+stock_batches.csv,отрицательный остаток,batch=B-103-90092-00005 date=2026-03-28
+stock_batches.csv,отрицательный остаток,batch=B-102-90029-00034 date=2026-05-06
+stock_batches.csv,отрицательный остаток,batch=B-102-90101-00020 date=2026-05-21
+stock_batches.csv,отрицательный остаток,batch=B-105-90104-00039 date=2026-05-23
+stock_batches.csv,отрицательный остаток,batch=B-101-90034-00007 date=2026-04-30
+stock_batches.csv,отрицательный остаток,batch=B-102-90088-00005 date=2026-04-05
+stock_batches.csv,отрицательный остаток,batch=B-101-90078-00014 date=2026-05-19
+stock_batches.csv,отрицательный остаток,batch=B-104-90034-00003 date=2026-03-16
+stock_batches.csv,отрицательный остаток,batch=B-104-90026-00018 date=2026-05-26
+stock_batches.csv,отрицательный остаток,batch=B-103-90058-00013 date=2026-04-20
+stock_batches.csv,отрицательный остаток,batch=B-104-90017-00014 date=2026-05-26
+stock_batches.csv,отрицательный остаток,batch=B-101-90059-00020 date=2026-05-07
+stock_batches.csv,отрицательный остаток,batch=B-102-90082-00010 date=2026-05-07
+stock_batches.csv,отрицательный остаток,batch=B-101-90101-00019 date=2026-05-13
+stock_batches.csv,отрицательный остаток,batch=B-105-90019-00010 date=2026-05-12
+stock_batches.csv,отрицательный остаток,batch=B-103-90110-00014 date=2026-04-12
+stock_batches.csv,отрицательный остаток,batch=B-105-90024-00005 date=2026-04-03
+stock_batches.csv,отрицательный остаток,batch=B-104-90059-00015 date=2026-05-16
+stock_batches.csv,отрицательный остаток,batch=B-105-90083-00009 date=2026-05-07
+stock_batches.csv,отрицательный остаток,batch=B-104-90013-00014 date=2026-05-25
+stock_batches.csv,отрицательный остаток,batch=B-105-90027-00007 date=2026-04-25
+stock_batches.csv,отрицательный остаток,batch=B-105-90027-00002 date=2026-03-21
+stock_batches.csv,отрицательный остаток,batch=B-102-90088-00007 date=2026-04-29
+stock_batches.csv,отрицательный остаток,batch=B-105-90084-00008 date=2026-05-08
+stock_batches.csv,отрицательный остаток,batch=B-103-90028-00005 date=2026-04-02
+stock_batches.csv,отрицательный остаток,batch=B-102-90042-00031 date=2026-05-04
+stock_batches.csv,отрицательный остаток,batch=B-103-90118-00013 date=2026-05-15
+stock_batches.csv,отрицательный остаток,batch=B-101-90113-00012 date=2026-05-23
+stock_batches.csv,отрицательный остаток,batch=B-105-90087-00013 date=2026-05-28
+stock_batches.csv,отрицательный остаток,batch=B-101-90044-00011 date=2026-04-26
+stock_batches.csv,отрицательный остаток,batch=B-101-90100-00005 date=2026-04-15
+stock_batches.csv,отрицательный остаток,batch=B-103-90095-00014 date=2026-04-14
+stock_batches.csv,отрицательный остаток,batch=B-103-90056-00010 date=2026-04-06
+stock_batches.csv,отрицательный остаток,batch=B-103-90084-00003 date=2026-03-22
+stock_batches.csv,отрицательный остаток,batch=B-102-90068-00003 date=2026-03-31
+stock_batches.csv,отрицательный остаток,batch=B-102-90109-00009 date=2026-04-26
+stock_batches.csv,отрицательный остаток,batch=B-105-90024-00006 date=2026-04-17
+stock_batches.csv,отрицательный остаток,batch=B-103-90079-00013 date=2026-05-21
+stock_batches.csv,отрицательный остаток,batch=B-103-90108-00004 date=2026-03-17
+stock_batches.csv,отрицательный остаток,batch=B-104-90067-00016 date=2026-04-17
+stock_batches.csv,отрицательный остаток,batch=B-104-90102-00008 date=2026-05-12
+stock_batches.csv,отрицательный остаток,batch=B-103-90058-00018 date=2026-05-14
+stock_batches.csv,отрицательный остаток,batch=B-101-90007-00010 date=2026-05-24
+stock_batches.csv,отрицательный остаток,batch=B-105-90111-00010 date=2026-05-13
+stock_batches.csv,отрицательный остаток,batch=B-104-90034-00010 date=2026-05-13
+stock_batches.csv,отрицательный остаток,batch=B-101-90097-00008 date=2026-04-16
+stock_batches.csv,отрицательный остаток,batch=B-104-90008-00013 date=2026-04-12
+stock_batches.csv,отрицательный остаток,batch=B-104-90056-00030 date=2026-05-29
+stock_batches.csv,отрицательный остаток,batch=B-105-90024-00006 date=2026-04-26
+stock_batches.csv,отрицательный остаток,batch=B-101-90091-00014 date=2026-05-14
+stock_batches.csv,отрицательный остаток,batch=B-104-90092-00015 date=2026-05-04
+stock_batches.csv,отрицательный остаток,batch=B-103-90086-00014 date=2026-05-20
+stock_batches.csv,отрицательный остаток,batch=B-102-90015-00003 date=2026-03-16
+stock_batches.csv,отрицательный остаток,batch=B-103-90032-00020 date=2026-05-22
+stock_batches.csv,отрицательный остаток,batch=B-102-90047-00015 date=2026-05-19
+stock_batches.csv,отрицательный остаток,batch=B-105-90085-00003 date=2026-03-20
+stock_batches.csv,отрицательный остаток,batch=B-101-90016-00003 date=2026-03-17
+stock_batches.csv,отрицательный остаток,batch=B-101-90021-00029 date=2026-05-28
+stock_batches.csv,отрицательный остаток,batch=B-101-90055-00009 date=2026-05-25
+stock_batches.csv,отрицательный остаток,batch=B-101-90117-00017 date=2026-05-12
+stock_batches.csv,отрицательный остаток,batch=B-103-90038-00002 date=2026-03-18
+stock_batches.csv,отрицательный остаток,batch=B-102-90063-00011 date=2026-05-26
+stock_batches.csv,отрицательный остаток,batch=B-102-90074-00016 date=2026-05-03
+stock_batches.csv,отрицательный остаток,batch=B-104-90038-00003 date=2026-03-31
+stock_batches.csv,отрицательный остаток,batch=B-102-90046-00023 date=2026-05-08
+stock_batches.csv,отрицательный остаток,batch=B-105-90008-00039 date=2026-05-17
+stock_batches.csv,отрицательный остаток,batch=B-102-90083-00002 date=2026-03-09
+stock_batches.csv,отрицательный остаток,batch=B-104-90104-00011 date=2026-03-22
+stock_batches.csv,отрицательный остаток,batch=B-101-90048-00007 date=2026-04-28
+stock_batches.csv,отрицательный остаток,batch=B-102-90036-00001 date=2026-03-05
+stock_batches.csv,отрицательный остаток,batch=B-104-90015-00007 date=2026-04-23
+stock_batches.csv,отрицательный остаток,batch=B-105-90046-00008 date=2026-03-23
+stock_batches.csv,отрицательный остаток,batch=B-101-90075-00011 date=2026-04-16
+stock_batches.csv,отрицательный остаток,batch=B-104-90039-00014 date=2026-04-25
+stock_batches.csv,отрицательный остаток,batch=B-105-90098-00009 date=2026-05-07
+stock_batches.csv,отрицательный остаток,batch=B-105-90105-00003 date=2026-03-19
+stock_batches.csv,отрицательный остаток,batch=B-104-90113-00004 date=2026-03-25
+stock_batches.csv,отрицательный остаток,batch=B-101-90088-00010 date=2026-05-13
+stock_batches.csv,отрицательный остаток,batch=B-104-90119-00017 date=2026-04-23
+writeoffs.csv,пропуск qty,batch=B-101-90084-00012 date=2026-05-28
+writeoffs.csv,пропуск qty,batch=B-103-90034-00008 date=2026-05-01
+writeoffs.csv,пропуск qty,batch=B-104-90092-00009 date=2026-04-10
+writeoffs.csv,пропуск qty,batch=B-104-90047-00006 date=2026-04-06
