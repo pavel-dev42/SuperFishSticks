@@ -226,3 +226,12 @@ python -m unittest discover -s tests -v
 
 Пайплайн детерминирован (`RANDOM_STATE = 42`), пересоздаёт все файлы в `artifacts/`.
 Ноутбук `mvp_analysis.ipynb` демонстрирует шаги и визуализирует результаты.
+
+## 12. Веб-интерфейс
+
+MVP встроен в существующее Django + React приложение (	ables/mvp.py, src/Mvp.tsx, 	ables/urls.py):
+
+- JSON API /api/mvp/overview/, /api/mvp/recommendations/, /api/mvp/recommendations/export/, /api/mvp/models/, /api/mvp/scenarios/, /api/mvp/weekly/, /api/mvp/checks/, /api/mvp/metrics-daily/ читает готовые артефакты из rtifacts/;
+- в боковом меню появился раздел «MVP: прогноз и уценка»: обзор, рекомендации с фильтрами по магазину/дню/действию и поиском, экспорт CSV, сравнение моделей, сценарии A/B/C, недельный прогноз и проверки;
+- для holdout-дня 83 недельный факт и метки рекомендаций не отдаются (null);
+- инструкция по запуску — в корневом README.md (раздел «Запуск полного решения в Windows»).

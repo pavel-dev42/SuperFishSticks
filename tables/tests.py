@@ -68,3 +68,72 @@ class TableTests(SimpleTestCase):
         for params in ({"sort": "missing"}, {"column": "_search"}, {"size": "5000"},
                        {"page": "-2"}, {"filter.received_at:min": "not-a-date"}):
             self.assertEqual(self.client.get("/api/tables/batches/", params).status_code, 400)
+
+
+class MvpApiTests(SimpleTestCase):
+    """Интерфейс MVP читает готовые артефакты из artifacts/."""
+
+    def test_overview(self):
+        response = self.client.get("/api/mvp/overview/")
+        self.assertEqual(response.status_code, 200)
+        data = response.json()
+        self.assertEqual(data["kpi"]["final_model"], "hgb_cal")
+        self.assertEqual(data["stores"], [101, 102, 103, 104, 105])
+        self.assertEqual(len(data["days"]), 27)
+        self.assertEqual(sum(d["day_num"] >= 76 for d in data["days"]), 15)
+        self.assertAlmostEqual(data["kpi"]["precision_at_20"], 0.8199, places=3)
+
+    def test_recommendations_filters_and_validation_labels(self):
+        response = self.client.get("/api/mvp/recommendations/", {"store_id": "101", "day_num": "68"})
+        self.assertEqual(response.status_code, 200)
+        data = response.json()
+        self.assertGreater(data["total"], 0)
+        self.assertLessEqual(data["total"], 20)
+        self.assertEqual(data["summary"]["validation_total"], data["total"])
+        self.assertEqual(data["summary"]["validation_true"] + data["summary"]["validation_false"], data["total"])
+        self.assertTrue(all(row["store_id"] == 101 and row["day_num"] == 68 for row in data["rows"]))
+        self.assertTrue(all(row["reason"] and row["action"] != "Не трогать" for row in data["rows"]))
+
+        holdout = self.client.get("/api/mvp/recommendations/", {"store_id": "101", "day_num": "76"}).json()
+        self.assertTrue(holdout["rows"])
+        self.assertTrue(holdout["summary"]["is_holdout"])
+        self.assertTrue(all(row["label_validation_only"] is None for row in holdout["rows"]))
+
+        only_shelf = self.client.get("/api/mvp/recommendations/", {"action": "shelf", "day_num": "68"}).json()
+        self.assertTrue(all(row["action"] == "Проверить полку" for row in only_shelf["rows"]))
+
+    def test_recommendations_export(self):
+        response = self.client.get("/api/mvp/recommendations/export/", {"store_id": "101", "day_num": "68"})
+        self.assertEqual(response.status_code, 200)
+        content = b"".join(response.streaming_content).decode("utf-8-sig")
+        header, *rows = csv.reader(StringIO(content))
+        self.assertIn("action", header)
+        self.assertIn("reason", header)
+        self.assertGreater(len(rows), 0)
+
+    def test_bad_parameters(self):
+        for params in ({"store_id": "abc"}, {"action": "unknown"}, {"size": "7"}, {"page": "999"}):
+            self.assertEqual(self.client.get("/api/mvp/recommendations/", params).status_code, 400)
+
+    def test_models_scenarios_weekly_checks(self):
+        models = self.client.get("/api/mvp/models/").json()
+        self.assertEqual(models["selected"], "hgb_cal")
+        self.assertEqual(len(models["rows"]), 5)
+        self.assertEqual(sum(row["selected"] for row in models["rows"]), 1)
+
+        scenarios = self.client.get("/api/mvp/scenarios/").json()
+        self.assertEqual(len(scenarios["rows"]), 3)
+        c = scenarios["rows"][-1]
+        self.assertGreater(c["net_effect_vs_A"], 0)
+
+        weekly = self.client.get("/api/mvp/weekly/", {"day_num": "83"}).json()
+        self.assertEqual(len(weekly["rows"]), 30)
+        self.assertTrue(all(row["fact_loss"] is None for row in weekly["rows"]))
+
+        checks = self.client.get("/api/mvp/checks/").json()
+        self.assertTrue(checks["solution_passed"])
+        self.assertGreaterEqual(len(checks["data_checks"]), 6)
+        self.assertGreaterEqual(len(checks["solution_checks"]), 4)
+
+        daily = self.client.get("/api/mvp/metrics-daily/").json()
+        self.assertEqual(len(daily["rows"]), 60)

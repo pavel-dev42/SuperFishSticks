@@ -1,9 +1,17 @@
 from django.urls import path
 
-from . import views
+from . import mvp, views
 
 urlpatterns = [
     path("", views.index),
     path("api/tables/<slug:name>/", views.rows),
     path("api/tables/<slug:name>/export/", views.export),
+    path("api/mvp/overview/", mvp.overview),
+    path("api/mvp/recommendations/", mvp.recommendations),
+    path("api/mvp/recommendations/export/", mvp.recommendations_export),
+    path("api/mvp/models/", mvp.models),
+    path("api/mvp/scenarios/", mvp.scenarios),
+    path("api/mvp/weekly/", mvp.weekly),
+    path("api/mvp/checks/", mvp.checks),
+    path("api/mvp/metrics-daily/", mvp.metrics_daily),
 ]

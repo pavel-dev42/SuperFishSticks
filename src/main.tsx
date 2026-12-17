@@ -10,6 +10,7 @@ import { catalog, count, type TableId } from "./data";
 import { TableView } from "./TableView";
 import { Warehouse } from "./Warehouse";
 import { Dialog } from "./Dialog";
+import { MvpView, type MvpId } from "./Mvp";
 import "@fontsource-variable/golos-text";
 import "@fontsource/russo-one/400.css";
 import "@fontsource/ibm-plex-mono/400.css";
@@ -28,7 +29,19 @@ const tables = {
   data_4: { name: "Сводная таблица", icon: Layers3 },
 };
 
-const groups: [string, TableId[]][] = [
+const mvp = {
+  mvp_overview: { name: "Обзор MVP", icon: ChartNoAxesCombined, badge: "MVP" },
+  mvp_recommendations: { name: "Рекомендации", icon: Tags, badge: "20/день" },
+  mvp_models: { name: "Модели", icon: Layers3, badge: "P@20" },
+  mvp_scenarios: { name: "Сценарии A/B/C", icon: BadgePercent, badge: "₽" },
+  mvp_weekly: { name: "Недельный прогноз", icon: Boxes, badge: "7 дн." },
+  mvp_checks: { name: "Проверки", icon: Database, badge: "OK" },
+} satisfies Record<MvpId, { name: string; icon: typeof Boxes; badge: string }>;
+
+type ViewId = TableId | MvpId;
+
+const groups: [string, ViewId[]][] = [
+  ["MVP: прогноз и уценка", ["mvp_overview", "mvp_recommendations", "mvp_models", "mvp_scenarios", "mvp_weekly", "mvp_checks"]],
   ["Исходные таблицы", ["batches", "markdowns", "products", "promo", "sales", "stock_batches", "writeoffs"]],
   ["Расчёты", ["data_4"]],
   ["Ключ организатора", ["key_batches", "phantom_episodes"]],
@@ -87,13 +100,16 @@ function SourceInfo() {
         <li>Нажмите на заголовок для сортировки, на строку — для просмотра её полей.</li>
         <li>Экспорт сохраняет видимые столбцы всех найденных строк с исходными именами полей.</li>
       </ul>
+      <h3>MVP: прогноз и рекомендации</h3>
+      <p>Раздел «MVP: прогноз и уценка» показывает результат пайплайна <code>python -m src.pipeline</code>: обзор, до 20 рекомендаций на магазин-день, сравнение моделей, сценарии A/B/C, недельный прогноз и проверки. Данные читаются из каталога <code>artifacts/</code>; после перезапуска пайплайна достаточно обновить страницу.</p>
     </div>
   );
 }
 
-function currentId(): TableId {
+function currentId(): ViewId {
   const key = location.hash.slice(1);
-  return Object.hasOwn(tables, key) ? key as TableId : "batches";
+  if (Object.hasOwn(tables, key) || Object.hasOwn(mvp, key)) return key as ViewId;
+  return "mvp_overview";
 }
 
 function plural(n: number, one: string, few: string, many: string) {
@@ -107,8 +123,11 @@ function App() {
   const [collapsed, setCollapsed] = useState(false);
   const [source, setSource] = useState(false);
   const mobile = useRef<HTMLDialogElement>(null);
-  const { columns, count: size } = catalog[id];
-  const name = tables[id].name;
+  const isMvp = Object.hasOwn(mvp, id);
+  const mvpInfo = isMvp ? mvp[id as MvpId] : null;
+  const tableId = id as TableId;
+  const { columns, count: size } = isMvp ? { columns: [], count: 0 } : catalog[tableId];
+  const name = isMvp ? mvpInfo!.name : tables[tableId].name;
   useEffect(() => {
     const navigate = () => setId(currentId());
     window.addEventListener("hashchange", navigate);
@@ -123,13 +142,16 @@ function App() {
           <section key={group}>
             <h2>{group}</h2>
             {entries.map(key => {
-              const { icon: Icon, name: label } = tables[key];
+              const entry = Object.hasOwn(tables, key)
+                ? { ...tables[key as TableId], badge: count(catalog[key as TableId].count) }
+                : mvp[key as MvpId];
+              const { icon: Icon, name: label, badge } = entry;
               return (
                 <a key={key} href={"#" + key} aria-current={key === id ? "page" : undefined}
                   title={label} aria-label={label} onClick={() => mobile.current?.close()}>
                   <Icon size={18} />
                   <span>{label}</span>
-                  <small>{count(catalog[key].count)}</small>
+                  <small>{badge}</small>
                 </a>
               );
             })}
@@ -156,7 +178,7 @@ function App() {
           aria-expanded={!collapsed} onClick={() => setCollapsed(!collapsed)} title="Боковая панель">
           <PanelLeft size={18} />
         </button>
-        <div className="file"><FileSpreadsheet size={16} />Практика_магнит.ipynb</div>
+        <div className="file"><FileSpreadsheet size={16} />{isMvp ? "artifacts · MVP" : "Практика_магнит.ipynb"}</div>
         <div className="status"><i />Система активна</div>
         <Clock />
         <FullScreen />
@@ -174,20 +196,24 @@ function App() {
           </div>
           {navigation}
         </dialog>
-        <main>
-          <div className="intro">
-            <div className="intro-inner">
-              <div className="tagline"><i />{id === "data_4" ? "data_4" : id + ".csv"}</div>
-              <h1 className={name.length > 10 ? "long" : ""}>{name}</h1>
-              <div className="metadata">
-                <span><Database size={15} /><b>{count(size)}</b>{plural(size, "строка", "строки", "строк")}</span>
-                <span><TableProperties size={15} /><b>{columns.length}</b>{plural(columns.length, "столбец", "столбца", "столбцов")}</span>
+        {isMvp
+          ? <MvpView key={id} id={id as MvpId} />
+          : (
+            <main>
+              <div className="intro">
+                <div className="intro-inner">
+                  <div className="tagline"><i />{id === "data_4" ? "data_4" : id + ".csv"}</div>
+                  <h1 className={name.length > 10 ? "long" : ""}>{name}</h1>
+                  <div className="metadata">
+                    <span><Database size={15} /><b>{count(size)}</b>{plural(size, "строка", "строки", "строк")}</span>
+                    <span><TableProperties size={15} /><b>{columns.length}</b>{plural(columns.length, "столбец", "столбца", "столбцов")}</span>
+                  </div>
+                </div>
+                <Warehouse />
               </div>
-            </div>
-            <Warehouse />
-          </div>
-          <TableView key={id} id={id} title={name} />
-        </main>
+              <TableView key={id} id={tableId} title={name} />
+            </main>
+          )}
       </div>
       {source && <Dialog title="О данных" close={() => setSource(false)}><SourceInfo /></Dialog>}
     </EvaShell>
