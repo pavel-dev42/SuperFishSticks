@@ -1,0 +1,44 @@
+{
+  "final_model": "hgb_cal",
+  "final_kind": "ml",
+  "prob_threshold": 0.25,
+  "selection_rule": "recall@20 >= 0.85*max_recall, then max precision@20, then saved_margin; prob_threshold tuned on validation by F1@20",
+  "baseline_params": {
+    "max_dte": 3,
+    "mult": 0.5,
+    "prob": 0.15547945205479452
+  },
+  "metrics_validation": {
+    "precision_at_20": 0.8198817386317387,
+    "precision_at_fixed20": 0.35,
+    "recall_at_20": 0.8542593517593516,
+    "recall_all_actions": 0.8611343517593518,
+    "false_rec_share": 0.1801182613682614,
+    "saved_margin_top20": 109584.08976953175,
+    "saved_gross_top20": 159267.14334096032,
+    "false_loss_top20": 49683.053571428565,
+    "coverage_short_expiry_md": 0.8450704225352113,
+    "coverage_short_expiry_all": 0.8531187122736419,
+    "precision_micro": 0.825147347740668,
+    "recall_micro": 0.8450704225352113,
+    "n_store_days": 60.0,
+    "n_store_days_with_markdown": 60.0,
+    "n_recommended": 536.0,
+    "n_markdown": 509.0,
+    "n_shelf_check": 27.0,
+    "n_positives": 497.0,
+    "tp_markdown": 420.0,
+    "f1_at_20": 0.8367175820280037
+  },
+  "uplift": {
+    "20": 1.4934895391814451,
+    "n_pairs_20": 326.0,
+    "30": 1.7226241522107735,
+    "n_pairs_30": 296.0,
+    "50": 2.2333333333333334,
+    "n_pairs_50": 113.0,
+    "promo_multiplier": 1.5104022191400832
+  },
+  "n_recommendations_holdout": 794,
+  "n_recommendations_validation": 536
+}

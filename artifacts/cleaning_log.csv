@@ -1,0 +1,20 @@
+﻿table,issue,rows,decision
+products,пропуск shelf_life_days,10,не подставляем срок годности партии; оставляем NaN как признак (модель обрабатывает пропуск)
+sales,некорректные даты,0,строки исключены
+sales,пропуск qty/revenue,146,строки исключены (не зануляем: неизвестен факт продажи)
+sales,отрицательные продажи qty<0,0,строки исключены
+sales,точные дубли,253,удалены
+sales,"конфликтующие дубли по ключу (store,product,date)",0,не осталось
+stock_batches,некорректные даты,0,строки исключены
+stock_batches,пропуск qty_on_hand,0,строки исключены
+stock_batches,отрицательный остаток,244,заменён на 0
+stock_batches,дубли остатков,0,удалены
+batches,пропуск expiry_date,907,"expiry_unknown=1, срок не подставляем"
+batches,expiry_date < received_at,55,"expiry_invalid=1, expiry_date=NaT (срок не подставляем)"
+batches,пропуск received_at,39,"received_missing=1, received_at=NaT"
+batches,qty_received < 0,0,строки исключены
+writeoffs,пропуск qty,4,оставлена для метки; в суммах потерь учитывается как 0
+writeoffs,некорректные даты,0,строки исключены
+writeoffs,точные дубли,0,удалены
+markdowns,некорректные даты/проценты,0,строки исключены; допустимые ступени 20/30/50%
+markdowns,дубли ключа,0,оставлена последняя запись
