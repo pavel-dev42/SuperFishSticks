@@ -30,12 +30,12 @@ class TableTests(SimpleTestCase):
             self.assertEqual(len(first["rows"]), 10)
             self.assertEqual(len(first["rows"][0]), len(info["columns"]))
         data = self.client.get("/api/tables/data_4/").json()
-        self.assertEqual(data["total"], 122135)
+        self.assertEqual(data["total"], 145962)
         self.assertEqual(data["rows"][0][20], "inf")
         self.assertEqual(data["rows"][1][20:], [21, 3, 0.25])
-        last = self.client.get("/api/tables/data_4/", {"page": 12214}).json()
-        self.assertEqual(len(last["rows"]), 5)
-        self.assertEqual(last["rows"][-1][:5], [105, 90120, "B-105-90120-00030", "2026-05-29", 26])
+        last = self.client.get("/api/tables/data_4/", {"page": 14597}).json()
+        self.assertEqual(len(last["rows"]), 2)
+        self.assertEqual(last["rows"][-1][:5], [105, 90120, "B-105-90120-00035", "2026-06-13", 31])
 
     def test_search_and_filters(self):
         results = self.client.get("/api/tables/products/", {"q": "ГАСТРОНОМИЯ"}).json()
@@ -137,3 +137,25 @@ class MvpApiTests(SimpleTestCase):
 
         daily = self.client.get("/api/mvp/metrics-daily/").json()
         self.assertEqual(len(daily["rows"]), 60)
+
+    def test_future_forecast_api(self):
+        response = self.client.get("/api/mvp/future/", {"store_id": "101", "day_num": "91"})
+        self.assertEqual(response.status_code, 200)
+        data = response.json()
+        self.assertEqual(data["meta"]["days_range"], [91, 105])
+        self.assertEqual(data["meta"]["n_days"], 15)
+        self.assertEqual(data["meta"]["n_stock_rows"], 23827)
+        self.assertEqual(data["meta"]["n_scored"], 21968)
+        self.assertEqual(data["meta"]["n_zero_qty"], 1859)
+        self.assertGreater(data["total"], 0)
+        self.assertLessEqual(data["total"], 20)
+        self.assertTrue(all(row["day_num"] == 91 and row["store_id"] == 101 for row in data["rows"]))
+        self.assertTrue(all(row["action"].startswith("Уценить") or row["action"] == "Проверить полку"
+                            for row in data["rows"]))
+        self.assertTrue(all(row["reason"] for row in data["rows"]))
+        exported = self.client.get("/api/mvp/future/export/", {"day_num": "91"})
+        self.assertEqual(exported.status_code, 200)
+        header = b"".join(exported.streaming_content).decode("utf-8-sig").splitlines()[0]
+        self.assertIn("risk_prob", header)
+        for params in ({"store_id": "abc"}, {"action": "unknown"}, {"size": "7"}, {"page": "999"}):
+            self.assertEqual(self.client.get("/api/mvp/future/", params).status_code, 400)

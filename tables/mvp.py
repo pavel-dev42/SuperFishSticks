@@ -278,6 +278,80 @@ def checks(request):
     })
 
 
+def _filtered_future(request) -> pd.DataFrame:
+    frame = load_csv("recommendations_future.csv")
+    store_id = _int_param(request, "store_id")
+    day_num = _int_param(request, "day_num")
+    if store_id is not None:
+        frame = frame[frame["store_id"] == store_id]
+    if day_num is not None:
+        frame = frame[frame["day_num"] == day_num]
+    action = request.GET.get("action", "").strip()
+    if action == "markdown":
+        frame = frame[frame["is_markdown_rec"] == 1]
+    elif action == "shelf":
+        frame = frame[frame["is_shelf_rec"] == 1]
+    elif action:
+        raise ValueError("неизвестный фильтр action")
+    text = request.GET.get("q", "").strip().casefold()
+    if text:
+        mask = pd.Series(False, index=frame.index)
+        for column in ("batch_id", "category", "reason", "product_id"):
+            mask |= frame[column].astype(str).str.casefold().str.contains(text, regex=False)
+        frame = frame[mask]
+    return frame.sort_values(["day_num", "store_id", "rank_in_store_day"], kind="stable")
+
+
+@api_view
+def future(request):
+    meta = load_json("future_summary.json")
+    frame = _filtered_future(request)
+    size = _int_param(request, "size", 25)
+    page = _int_param(request, "page", 1)
+    if size not in (10, 25, 50, 100):
+        raise ValueError("size должен быть 10, 25, 50 или 100")
+    total = int(len(frame))
+    last_page = max(1, math.ceil(total / size))
+    if not 1 <= page <= last_page:
+        raise ValueError("страница вне диапазона")
+    start = (page - 1) * size
+    return JsonResponse({
+        "meta": meta,
+        "rows": records(frame.iloc[start:start + size]),
+        "total": total,
+        "page": page,
+        "size": size,
+        "last_page": last_page,
+        "summary": {
+            "markdown": int((frame["is_markdown_rec"] == 1).sum()),
+            "shelf": int((frame["is_shelf_rec"] == 1).sum()),
+            "expected_loss_sum": float(frame["expected_loss"].sum()) if total else 0.0,
+            "qty_on_hand_sum": int(frame["qty_on_hand"].sum()) if total else 0,
+            "mean_risk": float(frame["risk_prob"].mean()) if total else None,
+        },
+    })
+
+
+@api_view
+def future_export(request):
+    frame = _filtered_future(request)
+    columns = list(frame.columns)
+
+    class Echo:
+        def write(self, value):
+            return value
+
+    def stream():
+        writer = csv.writer(Echo())
+        yield "\ufeff" + writer.writerow(columns)
+        for row in frame.itertuples(index=False, name=None):
+            yield "".join(writer.writerow(["" if clean_value(v) is None else v for v in row]))
+
+    response = StreamingHttpResponse(stream(), content_type="text/csv; charset=utf-8")
+    response["Content-Disposition"] = 'attachment; filename="recommendations_days_91_105.csv"'
+    return response
+
+
 @api_view
 def metrics_daily(request):
     frame = load_csv("metrics_validation_by_store_day.csv")

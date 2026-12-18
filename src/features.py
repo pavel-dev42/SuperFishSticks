@@ -24,12 +24,15 @@ NUM_COLS = [
 FEATURE_COLS = NUM_COLS + CAT_COLS
 
 
-def build_product_day(tables: Dict[str, pd.DataFrame], start_date: pd.Timestamp) -> pd.DataFrame:
+def build_product_day(tables: Dict[str, pd.DataFrame], start_date: pd.Timestamp,
+                      n_days: int = config.N_DAYS) -> pd.DataFrame:
     """Полная сетка store x product x day с продажами, промо, уценками и историей списаний."""
+    end_date = start_date + pd.Timedelta(days=n_days - 1)
     sb = tables["stock_batches"]
+    sb = sb[(sb["date"] >= start_date) & (sb["date"] <= end_date)]
     pairs = sb[["store_id", "product_id"]].drop_duplicates()
-    dates = pd.DataFrame({"date": pd.date_range(start_date, periods=config.N_DAYS, freq="D")})
-    dates["day_num"] = np.arange(1, config.N_DAYS + 1)
+    dates = pd.DataFrame({"date": pd.date_range(start_date, periods=n_days, freq="D")})
+    dates["day_num"] = np.arange(1, n_days + 1)
     grid = pairs.merge(dates, how="cross")
 
     sales = tables["sales"].groupby(["store_id", "product_id", "date"], as_index=False)["qty"].sum()
@@ -87,10 +90,13 @@ def build_product_day(tables: Dict[str, pd.DataFrame], start_date: pd.Timestamp)
     return grid[keep]
 
 
-def build_batch_day(tables: Dict[str, pd.DataFrame], start_date: pd.Timestamp) -> pd.DataFrame:
+def build_batch_day(tables: Dict[str, pd.DataFrame], start_date: pd.Timestamp,
+                    n_days: int = config.N_DAYS) -> pd.DataFrame:
     """Таблица наблюдений: store + product + batch + date, qty_on_hand > 0, все признаки <= D."""
-    product_day = build_product_day(tables, start_date)
+    product_day = build_product_day(tables, start_date, n_days=n_days)
+    end_date = start_date + pd.Timedelta(days=n_days - 1)
     sb = tables["stock_batches"]
+    sb = sb[(sb["date"] >= start_date) & (sb["date"] <= end_date)]
     sb = sb[sb["qty_on_hand"] > 0].copy()
 
     b = tables["batches"][

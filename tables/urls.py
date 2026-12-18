@@ -13,5 +13,7 @@ urlpatterns = [
     path("api/mvp/scenarios/", mvp.scenarios),
     path("api/mvp/weekly/", mvp.weekly),
     path("api/mvp/checks/", mvp.checks),
+    path("api/mvp/future/", mvp.future),
+    path("api/mvp/future/export/", mvp.future_export),
     path("api/mvp/metrics-daily/", mvp.metrics_daily),
 ]

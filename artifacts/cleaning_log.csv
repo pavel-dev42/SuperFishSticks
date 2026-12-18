@@ -9,7 +9,7 @@ stock_batches,некорректные даты,0,строки исключен�
 stock_batches,пропуск qty_on_hand,0,строки исключены
 stock_batches,отрицательный остаток,244,заменён на 0
 stock_batches,дубли остатков,0,удалены
-batches,пропуск expiry_date,907,"expiry_unknown=1, срок не подставляем"
+batches,пропуск expiry_date,1044,"expiry_unknown=1, срок не подставляем"
 batches,expiry_date < received_at,55,"expiry_invalid=1, expiry_date=NaT (срок не подставляем)"
 batches,пропуск received_at,39,"received_missing=1, received_at=NaT"
 batches,qty_received < 0,0,строки исключены

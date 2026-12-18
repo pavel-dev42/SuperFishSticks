@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight, Download, Search } from "lucide-react";
 import { Warehouse } from "./Warehouse";
 
 export type MvpId = "mvp_overview" | "mvp_recommendations" | "mvp_models" |
-  "mvp_scenarios" | "mvp_weekly" | "mvp_checks";
+  "mvp_scenarios" | "mvp_weekly" | "mvp_future" | "mvp_checks";
 
 const intFmt = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 0 });
 const numFmt = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 2 });
@@ -153,6 +153,7 @@ function OverviewPage() {
                 <a className="eu-btn" data-variant="primary" href="#mvp_recommendations">Открыть рекомендации</a>
                 <a className="eu-btn" href="#mvp_models">Сравнение моделей</a>
                 <a className="eu-btn" href="#mvp_scenarios">Сценарии A/B/C</a>
+                <a className="eu-btn" href="#mvp_future">Прогноз 91–105</a>
               </div>
             </section>
 
@@ -904,12 +905,293 @@ function ChecksPage() {
   );
 }
 
+/* ============================ ПРОГНОЗ 91–105 ============================ */
+
+type FutureDay = {
+  day_num: number;
+  date: string;
+  n_stock_rows: number;
+  n_zero_qty: number;
+  n_high_risk: number;
+  n_recommendations: number;
+  expected_loss_sum: number;
+};
+type FutureMeta = {
+  model: string;
+  validated_model: string;
+  train_days: [number, number];
+  train_rows: number;
+  prob_threshold: number;
+  days_range: [number, number];
+  n_days: number;
+  stores: number[];
+  n_stock_rows: number;
+  n_scored: number;
+  n_zero_qty: number;
+  n_high_risk: number;
+  mean_probability: number;
+  n_recommendations: number;
+  n_markdown: number;
+  n_shelf: number;
+  expected_loss_sum: number;
+  days: FutureDay[];
+  submission_file: string;
+  note: string;
+};
+type FutureResponse = {
+  meta: FutureMeta;
+  rows: RecRow[];
+  total: number;
+  page: number;
+  size: number;
+  last_page: number;
+  summary: {
+    markdown: number;
+    shelf: number;
+    expected_loss_sum: number;
+    qty_on_hand_sum: number;
+    mean_risk: number | null;
+  };
+};
+
+function FuturePage() {
+  const [store, setStore] = useState("");
+  const [day, setDay] = useState("");
+  const [action, setAction] = useState("");
+  const [query, setQuery] = useState("");
+  const [debounced, setDebounced] = useState("");
+  const [page, setPage] = useState(1);
+  const [size, setSize] = useState(25);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setDebounced(query.trim()), 220);
+    return () => clearTimeout(timer);
+  }, [query]);
+
+  const params = new URLSearchParams();
+  if (store) params.set("store_id", store);
+  if (day) params.set("day_num", day);
+  if (action) params.set("action", action);
+  if (debounced) params.set("q", debounced);
+  params.set("page", String(page));
+  params.set("size", String(size));
+  const api = "/api/mvp/future/?" + params.toString();
+  const exportParams = new URLSearchParams(params);
+  exportParams.delete("page");
+  exportParams.delete("size");
+  const exportUrl = "/api/mvp/future/export/?" + exportParams.toString();
+  const { data, error, loading } = useApi<FutureResponse>(api);
+
+  useEffect(() => { setPage(1); }, [store, day, action, debounced, size]);
+
+  const meta = data?.meta;
+  const s = data?.summary;
+  const selectedDay = meta?.days.find(d => String(d.day_num) === day);
+
+  return (
+    <main>
+      <Intro tag="mvp · прогноз 91–105" title="Прогноз 91–105">
+        <Meta label="Горизонт" value={meta ? `${meta.days_range[0]}–${meta.days_range[1]} (15 дней)` : "—"} />
+        <Meta label="Модель" value={meta ? "HGB + isotonic" : "—"} />
+        <Meta label="Обучение" value={meta ? `дни 1–${meta.train_days[1]}` : "—"} />
+      </Intro>
+
+      <Loading loading={loading} error={error} />
+
+      {data && meta && (
+        <div className="mvp-scroll">
+          <section className="mvp-kpis">
+            <Stat label="Дней в прогнозе" value={fmtInt(meta.n_days)} hint={`${fmtDate(meta.days[0]?.date)} — ${fmtDate(meta.days.slice(-1)[0]?.date)}`} tone="accent" />
+            <Stat label="Строк в файле" value={fmtInt(meta.n_stock_rows)} hint={`stock.csv: ${fmtInt(meta.n_scored)} с остатком, ${fmtInt(meta.n_zero_qty)} с нулём`} />
+            <Stat label={`Риск p ≥ ${fmtNum(meta.prob_threshold)}`} value={fmtInt(meta.n_high_risk)} hint={`средняя вероятность ${fmtPct(meta.mean_probability)}`} tone="bad" />
+            <Stat label="Рекомендаций топ-20" value={fmtInt(meta.n_recommendations)} hint={`уценить: ${fmtInt(meta.n_markdown)}, проверить полку: ${fmtInt(meta.n_shelf)}`} tone="good" />
+            <Stat label="Ожидаемые потери топ-20" value={fmtMoney(meta.expected_loss_sum)} hint="сумма risk_prob × остаток × себестоимость" />
+            <Stat label="Модель" value="HGB + isotonic" hint={`дообучена на ${fmtInt(meta.train_rows)} строках дней 1–${meta.train_days[1]}`} />
+          </section>
+
+          <section className="mvp-panel mvp-status-banner good">
+            <strong>Файл предсказаний готов: {meta.submission_file}</strong>
+            <span>Вероятность списания в окне D+1…D+3 для каждой строки stock.csv за дни 91–105; для qty_on_hand ≤ 0 — 0. Метки будущих дней не использовались: обучение только на истории до дня 87.</span>
+          </section>
+
+          <div className="mvp-panel data-panel">
+            <div className="tools mvp-tools">
+              <div className="mvp-filters">
+                <label>Магазин
+                  <span className="select-wrap">
+                    <select value={store} onChange={e => setStore(e.target.value)} aria-label="Магазин">
+                      <option value="">Все</option>
+                      {meta.stores.map(id => <option key={id} value={id}>{id}</option>)}
+                    </select>
+                  </span>
+                </label>
+                <label>День
+                  <span className="select-wrap">
+                    <select value={day} onChange={e => setDay(e.target.value)} aria-label="День">
+                      <option value="">Все</option>
+                      {meta.days.map(d => (
+                        <option key={d.day_num} value={d.day_num}>{d.day_num} · {fmtDate(d.date)}</option>
+                      ))}
+                    </select>
+                  </span>
+                </label>
+                <label>Действие
+                  <span className="select-wrap">
+                    <select value={action} onChange={e => setAction(e.target.value)} aria-label="Действие">
+                      <option value="">Все</option>
+                      <option value="markdown">Уценить</option>
+                      <option value="shelf">Проверить полку</option>
+                    </select>
+                  </span>
+                </label>
+              </div>
+              <div className="actions">
+                <label className="mvp-search">
+                  <Search size={16} />
+                  <input value={query} onChange={e => setQuery(e.target.value)} placeholder="Партия, категория, причина…" aria-label="Поиск по прогнозу" />
+                </label>
+                <a className="eu-btn export" href={exportUrl} title="Скачать отфильтрованный CSV рекомендаций">
+                  <Download size={16} /><span>CSV</span>
+                </a>
+              </div>
+            </div>
+
+            {s && (
+              <div className="mvp-rec-summary">
+                <span><b>{fmtInt(data.total)}</b> рекомендаций</span>
+                <span className="mvp-sep">Уценить: <b>{fmtInt(s.markdown)}</b></span>
+                <span>Проверить полку: <b>{fmtInt(s.shelf)}</b></span>
+                <span>Остаток: <b>{fmtInt(s.qty_on_hand_sum)} шт.</b></span>
+                <span>Ожидаемые потери: <b>{fmtMoney(s.expected_loss_sum)}</b></span>
+                {selectedDay && (
+                  <span className="mvp-sep">День {selectedDay.day_num}: высокий риск у <b>{fmtInt(selectedDay.n_high_risk)}</b> партий</span>
+                )}
+                <span className="mvp-holdout">без фактических меток</span>
+              </div>
+            )}
+
+            <div className="mvp-table-wrap">
+              {error && <div className="mvp-message"><strong>Данные недоступны</strong><p>{error}</p></div>}
+              {!error && loading && !data && <div className="mvp-message">Загрузка…</div>}
+              {data && (
+                <table className="mvp-table">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Магазин</th>
+                      <th>День / дата</th>
+                      <th>Товар</th>
+                      <th>Партия</th>
+                      <th>Категория</th>
+                      <th className="num">Остаток</th>
+                      <th className="num">Срок, дн.</th>
+                      <th className="num">Риск</th>
+                      <th className="num">Ожид. потери</th>
+                      <th>Действие</th>
+                      <th>Причина</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {data.rows.map(row => (
+                      <tr key={row.batch_id + row.day_num}>
+                        <td className="muted">{row.rank_in_store_day}</td>
+                        <td><span className="store">{row.store_id}</span></td>
+                        <td className="nowrap">{row.day_num}<br /><small className="muted">{fmtDate(row.date)}</small></td>
+                        <td className="mono">{row.product_id}</td>
+                        <td><span className="batch mono">{row.batch_id}</span></td>
+                        <td>{row.category}</td>
+                        <td className="num mono">{fmtInt(row.qty_on_hand)}</td>
+                        <td className="num mono">{row.days_to_expiry === null ? "—" : fmtInt(row.days_to_expiry)}</td>
+                        <td className="num">
+                          <span className="mvp-risk" title={`Вероятность списания: ${fmtPct(row.risk_prob)}`}>
+                            <span className="mvp-risk-track"><span className="mvp-risk-fill" style={{ width: `${Math.round(Math.max(0, Math.min(1, row.risk_prob)) * 100)}%` }} /></span>
+                            <b>{fmtPct(row.risk_prob)}</b>
+                          </span>
+                        </td>
+                        <td className="num mono">{fmtMoney(row.expected_loss)}</td>
+                        <td>
+                          <span className={"mvp-action " + (row.is_shelf_rec ? "shelf" : "markdown")}>
+                            {row.action}
+                          </span>
+                        </td>
+                        <td className="reason">{row.reason}</td>
+                      </tr>
+                    ))}
+                    {!data.rows.length && (
+                      <tr><td colSpan={12} className="mvp-empty">Нет рекомендаций по выбранным фильтрам</td></tr>
+                    )}
+                  </tbody>
+                </table>
+              )}
+            </div>
+
+            {data && (
+              <div className="pagination mvp-pagination">
+                <span className="range">
+                  Показано <b>{data.total ? (data.page - 1) * data.size + 1 : 0}–{Math.min(data.page * data.size, data.total)}</b> из <b>{fmtInt(data.total)}</b>
+                </span>
+                <span className="page-size">
+                  <span>На странице</span>
+                  <span className="select-wrap">
+                    <select value={size} onChange={e => setSize(Number(e.target.value))} aria-label="Размер страницы">
+                      {[10, 25, 50, 100].map(n => <option key={n} value={n}>{n}</option>)}
+                    </select>
+                  </span>
+                </span>
+                <span className="pages">
+                  <button type="button" disabled={data.page <= 1} onClick={() => setPage(p => Math.max(1, p - 1))} aria-label="Предыдущая страница"><ChevronLeft size={16} /></button>
+                  <span>{data.page} / {data.last_page}</span>
+                  <button type="button" disabled={data.page >= data.last_page} onClick={() => setPage(p => Math.min(data.last_page, p + 1))} aria-label="Следующая страница"><ChevronRight size={16} /></button>
+                </span>
+              </div>
+            )}
+          </div>
+
+          <details className="mvp-panel mvp-details">
+            <summary>Сводка по дням ({meta.days.length} дн.)</summary>
+            <div className="mvp-table-wrap">
+              <table className="mvp-table">
+                <thead>
+                  <tr>
+                    <th className="num">День</th>
+                    <th>Дата</th>
+                    <th className="num">Строк stock</th>
+                    <th className="num">С остатком</th>
+                    <th className="num">Высокий риск</th>
+                    <th className="num">Рекомендаций</th>
+                    <th className="num">Ожид. потери</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {meta.days.map(d => (
+                    <tr key={d.day_num}>
+                      <td className="num mono">{d.day_num}</td>
+                      <td>{fmtDate(d.date)}</td>
+                      <td className="num mono">{fmtInt(d.n_stock_rows)}</td>
+                      <td className="num mono">{fmtInt(d.n_stock_rows - d.n_zero_qty)}</td>
+                      <td className="num mono">{fmtInt(d.n_high_risk)}</td>
+                      <td className="num mono">{fmtInt(d.n_recommendations)}</td>
+                      <td className="num mono">{fmtMoney(d.expected_loss_sum)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mvp-note">{meta.note}</p>
+          </details>
+        </div>
+      )}
+    </main>
+  );
+}
+
 export function MvpView({ id }: { id: MvpId }) {
   switch (id) {
     case "mvp_recommendations": return <RecommendationsPage />;
     case "mvp_models": return <ModelsPage />;
     case "mvp_scenarios": return <ScenariosPage />;
     case "mvp_weekly": return <WeeklyPage />;
+    case "mvp_future": return <FuturePage />;
     case "mvp_checks": return <ChecksPage />;
     default: return <OverviewPage />;
   }

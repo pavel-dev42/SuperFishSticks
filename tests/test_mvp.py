@@ -19,8 +19,10 @@ class TestMVP(unittest.TestCase):
 
     def test_01_days_mapping(self):
         self.assertEqual(self.start.strftime("%Y-%m-%d"), "2026-03-01")
-        self.assertEqual(self.clean.tables["sales"]["day_num"].max(), 90)
+        self.assertEqual(self.clean.tables["sales"]["day_num"].max(), 105)  # + дни 91..105
         self.assertEqual(self.clean.tables["sales"]["day_num"].min(), 1)
+        self.assertEqual(self.clean.tables["writeoffs"]["day_num"].max(), 90)
+        self.assertEqual(self.clean.tables["stock_batches"]["day_num"].max(), 105)
 
     def test_02_cleaning_decisions(self):
         t = self.clean.tables

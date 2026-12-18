@@ -1,0 +1,171 @@
+{
+  "model": "HGB + isotonic (retrained)",
+  "validated_model": "hgb_cal",
+  "train_days": [
+    1,
+    87
+  ],
+  "train_rows": 106669,
+  "horizon_days": 3,
+  "prob_threshold": 0.25,
+  "days_range": [
+    91,
+    105
+  ],
+  "n_days": 15,
+  "stores": [
+    101,
+    102,
+    103,
+    104,
+    105
+  ],
+  "n_stock_rows": 23827,
+  "n_scored": 21968,
+  "n_zero_qty": 1859,
+  "n_high_risk": 989,
+  "mean_probability": 0.03604121323550843,
+  "n_recommendations": 835,
+  "n_markdown": 824,
+  "n_shelf": 11,
+  "expected_loss_sum": 1283276.6153389704,
+  "days": [
+    {
+      "day_num": 91,
+      "date": "2026-05-30",
+      "n_stock_rows": 1597,
+      "n_zero_qty": 158,
+      "n_high_risk": 56,
+      "n_recommendations": 52,
+      "expected_loss_sum": 96578.73325665381
+    },
+    {
+      "day_num": 92,
+      "date": "2026-05-31",
+      "n_stock_rows": 1543,
+      "n_zero_qty": 136,
+      "n_high_risk": 61,
+      "n_recommendations": 51,
+      "expected_loss_sum": 95978.09935743996
+    },
+    {
+      "day_num": 93,
+      "date": "2026-06-01",
+      "n_stock_rows": 1521,
+      "n_zero_qty": 127,
+      "n_high_risk": 73,
+      "n_recommendations": 54,
+      "expected_loss_sum": 101908.07288828972
+    },
+    {
+      "day_num": 94,
+      "date": "2026-06-02",
+      "n_stock_rows": 1515,
+      "n_zero_qty": 88,
+      "n_high_risk": 81,
+      "n_recommendations": 65,
+      "expected_loss_sum": 114468.12132410484
+    },
+    {
+      "day_num": 95,
+      "date": "2026-06-03",
+      "n_stock_rows": 1543,
+      "n_zero_qty": 105,
+      "n_high_risk": 82,
+      "n_recommendations": 57,
+      "expected_loss_sum": 103555.46108186626
+    },
+    {
+      "day_num": 96,
+      "date": "2026-06-04",
+      "n_stock_rows": 1584,
+      "n_zero_qty": 112,
+      "n_high_risk": 84,
+      "n_recommendations": 78,
+      "expected_loss_sum": 134904.30651398347
+    },
+    {
+      "day_num": 97,
+      "date": "2026-06-05",
+      "n_stock_rows": 1582,
+      "n_zero_qty": 139,
+      "n_high_risk": 63,
+      "n_recommendations": 56,
+      "expected_loss_sum": 98763.62423831306
+    },
+    {
+      "day_num": 98,
+      "date": "2026-06-06",
+      "n_stock_rows": 1611,
+      "n_zero_qty": 149,
+      "n_high_risk": 59,
+      "n_recommendations": 54,
+      "expected_loss_sum": 89213.01440915832
+    },
+    {
+      "day_num": 99,
+      "date": "2026-06-07",
+      "n_stock_rows": 1575,
+      "n_zero_qty": 142,
+      "n_high_risk": 51,
+      "n_recommendations": 41,
+      "expected_loss_sum": 77577.11015286772
+    },
+    {
+      "day_num": 100,
+      "date": "2026-06-08",
+      "n_stock_rows": 1586,
+      "n_zero_qty": 115,
+      "n_high_risk": 65,
+      "n_recommendations": 44,
+      "expected_loss_sum": 86868.704746181
+    },
+    {
+      "day_num": 101,
+      "date": "2026-06-09",
+      "n_stock_rows": 1586,
+      "n_zero_qty": 119,
+      "n_high_risk": 70,
+      "n_recommendations": 55,
+      "expected_loss_sum": 100554.38089177504
+    },
+    {
+      "day_num": 102,
+      "date": "2026-06-10",
+      "n_stock_rows": 1607,
+      "n_zero_qty": 96,
+      "n_high_risk": 71,
+      "n_recommendations": 59,
+      "expected_loss_sum": 111582.16219356135
+    },
+    {
+      "day_num": 103,
+      "date": "2026-06-11",
+      "n_stock_rows": 1599,
+      "n_zero_qty": 105,
+      "n_high_risk": 72,
+      "n_recommendations": 73,
+      "expected_loss_sum": 122376.07003668186
+    },
+    {
+      "day_num": 104,
+      "date": "2026-06-12",
+      "n_stock_rows": 1689,
+      "n_zero_qty": 119,
+      "n_high_risk": 57,
+      "n_recommendations": 55,
+      "expected_loss_sum": 120884.3299865714
+    },
+    {
+      "day_num": 105,
+      "date": "2026-06-13",
+      "n_stock_rows": 1689,
+      "n_zero_qty": 149,
+      "n_high_risk": 44,
+      "n_recommendations": 41,
+      "expected_loss_sum": 79898.0848785519
+    }
+  ],
+  "submission_file": "predictions_days_91_105.csv",
+  "note": "Модель обучена на днях 1..87 (метка D+1..D+3 известна по списаниям до дня 90). Прогноз для каждой строки stock.csv дней 91..105; при qty_on_hand <= 0 вероятность 0."
+}

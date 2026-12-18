@@ -35,13 +35,14 @@ const mvp = {
   mvp_models: { name: "Модели", icon: Layers3, badge: "P@20" },
   mvp_scenarios: { name: "Сценарии A/B/C", icon: BadgePercent, badge: "₽" },
   mvp_weekly: { name: "Недельный прогноз", icon: Boxes, badge: "7 дн." },
+  mvp_future: { name: "Прогноз 91–105", icon: ScanBarcode, badge: "15 дн." },
   mvp_checks: { name: "Проверки", icon: Database, badge: "OK" },
 } satisfies Record<MvpId, { name: string; icon: typeof Boxes; badge: string }>;
 
 type ViewId = TableId | MvpId;
 
 const groups: [string, ViewId[]][] = [
-  ["MVP: прогноз и уценка", ["mvp_overview", "mvp_recommendations", "mvp_models", "mvp_scenarios", "mvp_weekly", "mvp_checks"]],
+  ["MVP: прогноз и уценка", ["mvp_overview", "mvp_recommendations", "mvp_models", "mvp_scenarios", "mvp_weekly", "mvp_future", "mvp_checks"]],
   ["Исходные таблицы", ["batches", "markdowns", "products", "promo", "sales", "stock_batches", "writeoffs"]],
   ["Расчёты", ["data_4"]],
   ["Ключ организатора", ["key_batches", "phantom_episodes"]],

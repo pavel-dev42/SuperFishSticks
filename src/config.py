@@ -12,6 +12,10 @@ VAL_START = 61
 VAL_END = 72          # метка D+1..D+3 не выходит за день 75
 HOLDOUT_START = 76
 HOLDOUT_END = 90
+# Экзаменационное продолжение: дни 91..105 без writeoffs (прогноз строится отдельно)
+HISTORY_END = 90
+FORECAST_START = 91
+FORECAST_END = 105
 
 LABEL_HORIZON = 3
 WEEK_HORIZON = 7
