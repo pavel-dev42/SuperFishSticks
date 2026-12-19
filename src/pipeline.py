@@ -279,4 +279,17 @@ def _weekly_forecast(df: pd.DataFrame, tables: dict, uplift: dict, verbose: bool
 
 
 if __name__ == "__main__":
-    run_pipeline()
+    from time import perf_counter
+    import traceback
+
+    from . import applog
+
+    _started = perf_counter()
+    applog.info("pipeline.start", "Запуск пересчёта MVP-артефактов")
+    try:
+        run_pipeline()
+    except Exception as exc:  # noqa: BLE001 - журналируем и пробрасываем
+        applog.error("pipeline.failed", f"{type(exc).__name__}: {exc}",
+                     traceback=traceback.format_exc())
+        raise
+    applog.info("pipeline.done", f"MVP-артефакты обновлены за {perf_counter() - _started:.1f} с")

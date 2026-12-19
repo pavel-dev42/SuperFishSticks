@@ -1,10 +1,18 @@
 import csv
+import time
+import uuid
+from decimal import ROUND_HALF_UP, Decimal
 from io import StringIO
+from unittest import mock
 
 from django.conf import settings
+from django.core.files.uploadedfile import SimpleUploadedFile
 from django.db import connection
 from django.test import SimpleTestCase
 
+from src import applog
+
+from . import technical
 from .management.commands.load_tables import populate
 
 
@@ -159,3 +167,148 @@ class MvpApiTests(SimpleTestCase):
         self.assertIn("risk_prob", header)
         for params in ({"store_id": "abc"}, {"action": "unknown"}, {"size": "7"}, {"page": "999"}):
             self.assertEqual(self.client.get("/api/mvp/future/", params).status_code, 400)
+
+
+class TechnicalApiTests(SimpleTestCase):
+    """Рабочее место продавца, загрузка CSV и файловый журнал."""
+
+    def test_seller_defaults_and_price_tags(self):
+        response = self.client.get("/api/mvp/seller/")
+        self.assertEqual(response.status_code, 200)
+        data = response.json()
+        self.assertEqual(data["stores"], [101, 102, 103, 104, 105])
+        self.assertEqual(len(data["days"]), 15)
+        self.assertEqual(data["day_num"], data["days"][0]["day_num"])
+        self.assertEqual(data["store_id"], data["stores"][0])
+        self.assertEqual(data["summary"]["total"], len(data["rows"]))
+        self.assertEqual(data["summary"]["markdown"] + data["summary"]["shelf"], len(data["rows"]))
+        self.assertGreater(data["summary"]["total"], 0)
+        self.assertLessEqual(data["summary"]["total"], 20)
+        markdown = [row for row in data["rows"] if row["is_markdown_rec"] == 1]
+        self.assertTrue(markdown)
+        for row in markdown:
+            self.assertIn(row["discount_pct"], (20, 30, 50))
+            expected_new = float((
+                Decimal(str(row["retail_price"])) * Decimal(100 - row["discount_pct"]) / Decimal(100)
+            ).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+            self.assertEqual(row["new_price"], expected_new)
+            self.assertLess(row["new_price"], row["retail_price"])
+        for row in data["rows"]:
+            # продавцу не отдаём вероятности и денежные оценки потерь
+            self.assertNotIn("risk_prob", row)
+            self.assertNotIn("expected_loss", row)
+            self.assertNotIn("reason", row)
+
+    def test_seller_filters_and_validation(self):
+        data = self.client.get("/api/mvp/seller/", {"store_id": "103", "day_num": "92"}).json()
+        self.assertEqual(data["store_id"], 103)
+        self.assertEqual(data["day_num"], 92)
+        self.assertTrue(all(row["is_markdown_rec"] + row["is_shelf_rec"] == 1 for row in data["rows"]))
+        for params in ({"store_id": "999"}, {"day_num": "1"}, {"store_id": "abc"}):
+            self.assertEqual(self.client.get("/api/mvp/seller/", params).status_code, 400)
+
+    def test_logs_api_reads_file(self):
+        token = f"log-token-{uuid.uuid4().hex[:10]}"
+        applog.info("test.event", "проверка журнала", token=token)
+        applog.error("test.error", "тестовая ошибка", token=token)
+
+        response = self.client.get("/api/mvp/logs/", {"q": token})
+        self.assertEqual(response.status_code, 200)
+        data = response.json()
+        self.assertEqual(len(data["entries"]), 2)
+        self.assertEqual(data["entries"][0]["level"], "ERROR")  # новые сверху
+        self.assertTrue(data["log_file"]["exists"])
+        self.assertTrue(data["log_file"]["path"].endswith("app.log"))
+
+        only_errors = self.client.get("/api/mvp/logs/", {"q": token, "level": "ERROR"}).json()
+        self.assertEqual(len(only_errors["entries"]), 1)
+        self.assertEqual(only_errors["entries"][0]["event"], "test.error")
+
+        exported = self.client.get("/api/mvp/logs/export/", {"q": token})
+        self.assertEqual(exported.status_code, 200)
+        lines = exported.content.decode("utf-8").strip().splitlines()
+        self.assertEqual(len(lines), 2)
+        self.assertIn("test.event", lines[0])  # экспорт в хронологическом порядке
+
+        for params in ({"limit": "0"}, {"limit": "5000"}, {"level": "TRACE"}):
+            self.assertEqual(self.client.get("/api/mvp/logs/", params).status_code, 400)
+
+    def test_upload_validation(self):
+        empty = self.client.post("/api/mvp/upload/", {})
+        self.assertEqual(empty.status_code, 400)
+        self.assertIn("CSV", empty.json()["error"])
+
+        unknown = SimpleUploadedFile("unknown.csv", b"a,b\n1,2\n", content_type="text/csv")
+        response = self.client.post("/api/mvp/upload/", {"files": [unknown]})
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("Неизвестный файл", response.json()["error"])
+
+        broken = SimpleUploadedFile("stock.csv", b"store_id,product_id\n101,90001\n", content_type="text/csv")
+        response = self.client.post("/api/mvp/upload/", {"files": [broken]})
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("batch_id", response.json()["error"])
+
+        duplicate = SimpleUploadedFile("md.csv", b"store_id,product_id,date,markdown_pct,qty_sold\n", content_type="text/csv")
+        md = SimpleUploadedFile("markdowns.csv", b"store_id,product_id,date,markdown_pct,qty_sold\n", content_type="text/csv")
+        response = self.client.post("/api/mvp/upload/", {"files": [duplicate, md]})
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("несколько раз", response.json()["error"])
+
+        self.assertEqual(self.client.get("/api/mvp/upload/").status_code, 405)
+        self.assertEqual(self.client.post("/api/mvp/upload/").status_code, 400)
+
+    def test_upload_job_runs_steps(self):
+        content = b"store_id,product_id,batch_id,date,qty_on_hand\n101,90001,B-TEST,2026-06-14,5\n"
+        uploaded = SimpleUploadedFile("stock.csv", content, content_type="text/csv")
+        with mock.patch.object(technical, "_run_command", return_value=(0, "[ok]", "")) as runner:
+            response = self.client.post("/api/mvp/upload/", {"files": [uploaded]})
+            self.assertEqual(response.status_code, 202)
+            job = response.json()
+            self.assertIn(job["state"], ("queued", "running", "done"))
+            self.assertEqual(job["files"][0]["table"], "stock_batches")
+            self.assertEqual(job["files"][0]["saved_as"], "stock.csv")
+            self.assertEqual(job["files"][0]["rows"], 1)
+
+            status = job
+            for _ in range(200):
+                status = self.client.get(f"/api/mvp/upload/status/{job['id']}/").json()
+                if status["state"] in ("done", "failed"):
+                    break
+                time.sleep(0.02)
+
+        self.assertEqual(status["state"], "done", status)
+        self.assertEqual([step["step"] for step in status["steps"]],
+                         ["ingest", "pipeline", "forecast", "tables"])
+        self.assertTrue(all(step["exit_code"] == 0 for step in status["steps"]))
+        self.assertEqual(runner.call_count, 4)
+        commands = " ".join(" ".join(call.args[0]) for call in runner.call_args_list)
+        for expected in ("src.ingest", "src.pipeline", "src.forecast", "load_tables"):
+            self.assertIn(expected, commands)
+        self.assertFalse(technical.Path(status["folder"]).exists())  # временная папка убрана
+
+        import shutil
+        for folder in (job.get("folder"),):
+            if folder:
+                shutil.rmtree(folder, ignore_errors=True)
+
+        self.assertEqual(self.client.get("/api/mvp/upload/status/unknown-id/").status_code, 404)
+
+    def test_upload_job_reports_failed_step(self):
+        content = b"store_id,product_id,date,markdown_pct,qty_sold\n101,90001,2026-06-14,20,1\n"
+        uploaded = SimpleUploadedFile("md.csv", content, content_type="text/csv")
+        failing = [(1, "", "ValueError: конфликт")]  # падает уже первый шаг
+        with mock.patch.object(technical, "_run_command", side_effect=failing):
+            job = self.client.post("/api/mvp/upload/", {"files": [uploaded]}).json()
+            status = job
+            for _ in range(200):
+                status = self.client.get(f"/api/mvp/upload/status/{job['id']}/").json()
+                if status["state"] in ("done", "failed"):
+                    break
+                time.sleep(0.02)
+        self.assertEqual(status["state"], "failed")
+        self.assertEqual(status["step"], "ingest")
+        self.assertIn("кодом 1", status["error"])
+        self.assertEqual(len(status["steps"]), 1)
+        self.assertIn("конфликт", status["steps"][0]["output"])
+        import shutil
+        shutil.rmtree(status["folder"], ignore_errors=True)

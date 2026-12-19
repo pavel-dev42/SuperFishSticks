@@ -2,8 +2,8 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import {
   BadgePercent, Boxes, ChartNoAxesCombined, CircleHelp, Database, FileMinus2, FileSpreadsheet,
-  Fullscreen, Ghost, Layers3, Menu, Minimize, Package, PanelLeft, ScanBarcode, TableProperties,
-  Tags, Warehouse as WarehouseIcon, X,
+  Fullscreen, Ghost, Layers3, Menu, Minimize, Package, PanelLeft, ScanBarcode, ScrollText, Shield,
+  TableProperties, Tags, Upload, User, Warehouse as WarehouseIcon, X,
 } from "lucide-react";
 import { EvaShell } from "./components/evangelion/shell";
 import { catalog, count, type TableId } from "./data";
@@ -30,6 +30,7 @@ const tables = {
 };
 
 const mvp = {
+  mvp_seller: { name: "Ценники к замене", icon: Tags, badge: "продавец" },
   mvp_overview: { name: "Обзор MVP", icon: ChartNoAxesCombined, badge: "MVP" },
   mvp_recommendations: { name: "Рекомендации", icon: Tags, badge: "20/день" },
   mvp_models: { name: "Модели", icon: Layers3, badge: "P@20" },
@@ -37,15 +38,24 @@ const mvp = {
   mvp_weekly: { name: "Недельный прогноз", icon: Boxes, badge: "7 дн." },
   mvp_future: { name: "Прогноз 91–105", icon: ScanBarcode, badge: "15 дн." },
   mvp_checks: { name: "Проверки", icon: Database, badge: "OK" },
+  mvp_upload: { name: "Загрузка данных", icon: Upload, badge: "CSV" },
+  mvp_logs: { name: "Журнал приложения", icon: ScrollText, badge: "log" },
 } satisfies Record<MvpId, { name: string; icon: typeof Boxes; badge: string }>;
 
 type ViewId = TableId | MvpId;
+type Role = "seller" | "director";
+const ROLE_KEY = "magnit.role";
 
-const groups: [string, ViewId[]][] = [
+const directorGroups: [string, ViewId[]][] = [
+  ["Рабочее место продавца", ["mvp_seller"]],
   ["MVP: прогноз и уценка", ["mvp_overview", "mvp_recommendations", "mvp_models", "mvp_scenarios", "mvp_weekly", "mvp_future", "mvp_checks"]],
   ["Исходные таблицы", ["batches", "markdowns", "products", "promo", "sales", "stock_batches", "writeoffs"]],
   ["Расчёты", ["data_4"]],
+  ["Сервис", ["mvp_upload", "mvp_logs"]],
   ["Ключ организатора", ["key_batches", "phantom_episodes"]],
+];
+const sellerGroups: [string, ViewId[]][] = [
+  ["Рабочее место продавца", ["mvp_seller"]],
 ];
 
 function Brand() {
@@ -102,13 +112,27 @@ function SourceInfo() {
         <li>Экспорт сохраняет видимые столбцы всех найденных строк с исходными именами полей.</li>
       </ul>
       <h3>MVP: прогноз и рекомендации</h3>
-      <p>Раздел «MVP: прогноз и уценка» показывает результат пайплайна <code>python -m src.pipeline</code>: обзор, до 20 рекомендаций на магазин-день, сравнение моделей, сценарии A/B/C, недельный прогноз и проверки. Данные читаются из каталога <code>artifacts/</code>; после перезапуска пайплайна достаточно обновить страницу.</p>
+      <p>Раздел «MVP: прогноз и уценка» показывает результат пайплайна <code>python -m src.pipeline</code>: обзор, до 20 рекомендаций на магазин-день, сравнение моделей, сценарии A/B/C, недельный прогноз, прогноз на дни 91–105 и проверки. Данные читаются из каталога <code>artifacts/</code>; после перезапуска пайплайна достаточно обновить страницу.</p>
+      <h3>Роли: продавец и директор</h3>
+      <p>Переключатель «Продавец / Директор» находится вверху бокового меню. Продавец видит только своё рабочее место «Ценники к замене»: товар, партию, старую и новую цену, скидку и остаток. Директору доступны аналитика, загрузка новых CSV и технический журнал.</p>
+      <h3>Загрузка данных и журнал</h3>
+      <p>Директор может добавить новые CSV через страницу «Загрузка данных»: файлы сохраняются во временную папку, затем выполняются <code>src.ingest</code>, <code>src.pipeline</code>, <code>src.forecast</code> и обновление <code>data_4</code>. Технические события пишутся в <code>logs/app.log</code> (JSON Lines) и видны на странице «Журнал приложения».</p>
+      <p>Продавец и директор видят разные интерфейсы: продавцу доступно только рабочее место «Ценники к замене», директору — аналитика, загрузка данных и технический журнал.</p>
     </div>
   );
 }
 
-function currentId(): ViewId {
+function loadRole(): Role {
+  try {
+    return localStorage.getItem(ROLE_KEY) === "director" ? "director" : "seller";
+  } catch {
+    return "seller";
+  }
+}
+
+function hashView(role: Role): ViewId {
   const key = location.hash.slice(1);
+  if (role === "seller") return "mvp_seller";
   if (Object.hasOwn(tables, key) || Object.hasOwn(mvp, key)) return key as ViewId;
   return "mvp_overview";
 }
@@ -120,7 +144,8 @@ function plural(n: number, one: string, few: string, many: string) {
 }
 
 function App() {
-  const [id, setId] = useState(currentId);
+  const [role, setRole] = useState<Role>(loadRole);
+  const [id, setId] = useState<ViewId>(() => hashView(loadRole()));
   const [collapsed, setCollapsed] = useState(false);
   const [source, setSource] = useState(false);
   const mobile = useRef<HTMLDialogElement>(null);
@@ -129,17 +154,52 @@ function App() {
   const tableId = id as TableId;
   const { columns, count: size } = isMvp ? { columns: [], count: 0 } : catalog[tableId];
   const name = isMvp ? mvpInfo!.name : tables[tableId].name;
+
   useEffect(() => {
-    const navigate = () => setId(currentId());
+    const navigate = () => {
+      const next = hashView(role);
+      if (role === "seller" && location.hash !== "#mvp_seller") {
+        history.replaceState(null, "", "#mvp_seller");
+      }
+      setId(next);
+    };
     window.addEventListener("hashchange", navigate);
+    navigate();
     return () => window.removeEventListener("hashchange", navigate);
-  }, []);
+  }, [role]);
   useEffect(() => { document.title = name + " · Магнит"; }, [name]);
 
+  const changeRole = (next: Role) => {
+    if (next === role) return;
+    try { localStorage.setItem(ROLE_KEY, next); } catch { /* localStorage недоступен */ }
+    const target: ViewId = next === "seller" ? "mvp_seller" : "mvp_overview";
+    history.replaceState(null, "", "#" + target);
+    mobile.current?.close();
+    setRole(next);
+    setId(target);
+  };
+
+  const visibleGroups = role === "seller" ? sellerGroups : directorGroups;
   const navigation: ReactNode = (
     <>
       <nav aria-label="Выбор таблицы">
-        {groups.map(([group, entries]) => (
+        <div className="role-switch" role="group" aria-label="Роль интерфейса">
+          <span className="role-switch-label">Интерфейс</span>
+          <div className="role-switch-buttons">
+            <button type="button" className={role === "seller" ? "active" : ""} aria-pressed={role === "seller"}
+              onClick={() => changeRole("seller")} title="Рабочее место продавца: только ценники к замене">
+              <User size={16} /><span>Продавец</span>
+            </button>
+            <button type="button" className={role === "director" ? "active" : ""} aria-pressed={role === "director"}
+              onClick={() => changeRole("director")} title="Аналитика, загрузка данных и журнал для директора">
+              <Shield size={16} /><span>Директор</span>
+            </button>
+          </div>
+        </div>
+        {role === "seller" && (
+          <p className="role-hint">Вам доступны только ценники, которые нужно заменить или проверить на полке.</p>
+        )}
+        {visibleGroups.map(([group, entries]) => (
           <section key={group}>
             <h2>{group}</h2>
             {entries.map(key => {
@@ -160,9 +220,11 @@ function App() {
         ))}
       </nav>
       <div className="side-bottom">
-        <button title="О данных" onClick={() => { mobile.current?.close(); setSource(true); }}>
-          <CircleHelp size={18} /><span>О данных</span>
-        </button>
+        {role === "director" && (
+          <button title="О данных" onClick={() => { mobile.current?.close(); setSource(true); }}>
+            <CircleHelp size={18} /><span>О данных</span>
+          </button>
+        )}
         <div className="stripes" />
       </div>
     </>
@@ -179,8 +241,11 @@ function App() {
           aria-expanded={!collapsed} onClick={() => setCollapsed(!collapsed)} title="Боковая панель">
           <PanelLeft size={18} />
         </button>
-        <div className="file"><FileSpreadsheet size={16} />{isMvp ? "artifacts · MVP" : "Практика_магнит.ipynb"}</div>
-        <div className="status"><i />Система активна</div>
+        <div className="file">
+          <FileSpreadsheet size={16} />
+          {role === "seller" ? "ценники · продавец" : isMvp ? "artifacts · директор" : "Практика_магнит.ipynb"}
+        </div>
+        <div className="status"><i />{role === "seller" ? "Режим продавца" : "Система активна"}</div>
         <Clock />
         <FullScreen />
       </header>

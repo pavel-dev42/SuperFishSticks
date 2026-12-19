@@ -154,11 +154,29 @@ def run_forecast(out_path: Path | None = None, verbose: bool = True) -> dict:
 
 
 def main(argv: list[str] | None = None) -> int:
+    import traceback
+    from time import perf_counter
+
+    from . import applog
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=None,
                         help="куда сохранить submission CSV (по умолчанию predictions_days_91_105.csv)")
     args = parser.parse_args(argv)
-    run_forecast(args.out)
+    started = perf_counter()
+    applog.info("forecast.start", "Запуск прогноза дней 91–105")
+    try:
+        result = run_forecast(args.out)
+    except Exception as exc:  # noqa: BLE001 - журналируем и пробрасываем
+        applog.error("forecast.failed", f"{type(exc).__name__}: {exc}",
+                     traceback=traceback.format_exc())
+        raise
+    summary = result["summary"]
+    applog.info("forecast.done",
+                f"Прогноз готов за {perf_counter() - started:.1f} с: строк {len(result['submission'])}, "
+                f"рекомендаций {summary['n_recommendations']}",
+                rows=int(len(result["submission"])),
+                recommendations=int(summary["n_recommendations"]))
     return 0
 
 

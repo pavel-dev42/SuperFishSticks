@@ -1,9 +1,9 @@
-import { useEffect, useState, type ReactNode } from "react";
-import { ChevronLeft, ChevronRight, Download, Search } from "lucide-react";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { Check, ChevronLeft, ChevronRight, Download, Printer, RefreshCw, Search, Upload } from "lucide-react";
 import { Warehouse } from "./Warehouse";
 
-export type MvpId = "mvp_overview" | "mvp_recommendations" | "mvp_models" |
-  "mvp_scenarios" | "mvp_weekly" | "mvp_future" | "mvp_checks";
+export type MvpId = "mvp_seller" | "mvp_overview" | "mvp_recommendations" | "mvp_models" |
+  "mvp_scenarios" | "mvp_weekly" | "mvp_future" | "mvp_checks" | "mvp_upload" | "mvp_logs";
 
 const intFmt = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 0 });
 const numFmt = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 2 });
@@ -1185,8 +1185,547 @@ function FuturePage() {
   );
 }
 
+/* ===================== Рабочее место продавца ===================== */
+
+const fmtPrice = (v: Num) => isNum(v) ? numFmt.format(v) + "\u00a0₽" : "—";
+
+type SellerRow = {
+  rank_in_store_day: number;
+  product_id: string;
+  category: string;
+  batch_id: string;
+  action: string;
+  is_markdown_rec: number;
+  is_shelf_rec: number;
+  discount_pct: number | null;
+  retail_price: number | null;
+  new_price: number | null;
+  qty_on_hand: number;
+  days_to_expiry: number | null;
+};
+type SellerResponse = {
+  store_id: number;
+  day_num: number;
+  date: string;
+  stores: number[];
+  days: { day_num: number; date: string }[];
+  rows: SellerRow[];
+  summary: { total: number; markdown: number; shelf: number };
+};
+
+function SellerCard({ row, done, onToggle }: { row: SellerRow; done: boolean; onToggle: () => void }) {
+  const markdown = row.is_markdown_rec === 1;
+  return (
+    <article className={"seller-card" + (done ? " done" : "") + (markdown ? "" : " shelf")}>
+      <div className="seller-card-top">
+        <span className={"seller-badge" + (markdown ? "" : " shelf")}>
+          {markdown ? `−${fmtInt(row.discount_pct)}%` : "Проверить полку"}
+        </span>
+        <span className="seller-cat">{row.category}</span>
+        <span className="seller-rank">#{row.rank_in_store_day}</span>
+      </div>
+      <div className="seller-product">
+        <span className="mono">Товар {row.product_id}</span>
+        <span className="seller-batch">партия <b className="mono">{row.batch_id}</b></span>
+      </div>
+      {markdown ? (
+        <div className="seller-prices" aria-label="Старая и новая цена">
+          <span className="seller-old">{fmtPrice(row.retail_price)}</span>
+          <span className="seller-arrow">→</span>
+          <span className="seller-new">{fmtPrice(row.new_price)}</span>
+        </div>
+      ) : (
+        <div className="seller-shelf-note">Цену не меняем — проверить наличие и срок на полке</div>
+      )}
+      <div className="seller-meta">
+        <span>Остаток <b>{fmtInt(row.qty_on_hand)} шт.</b></span>
+        <span>До конца срока <b>{row.days_to_expiry === null ? "—" : fmtInt(row.days_to_expiry) + " дн."}</b></span>
+      </div>
+      <button type="button" className={"seller-check" + (done ? " on" : "")} aria-pressed={done} onClick={onToggle}>
+        <Check size={16} />{done ? (markdown ? "Ценник заменён" : "Полка проверена") : (markdown ? "Отметить замену" : "Отметить проверку")}
+      </button>
+    </article>
+  );
+}
+
+function SellerPage() {
+  const [store, setStore] = useState("");
+  const [day, setDay] = useState("");
+  const params = new URLSearchParams();
+  if (store) params.set("store_id", store);
+  if (day) params.set("day_num", day);
+  const qs = params.toString();
+  const { data, error, loading } = useApi<SellerResponse>("/api/mvp/seller/" + (qs ? "?" + qs : ""));
+
+  const doneKey = data ? `magnit.seller.done.${data.store_id}.${data.day_num}` : "";
+  const [done, setDone] = useState<Set<string>>(new Set());
+  useEffect(() => {
+    if (!doneKey) return;
+    try {
+      const saved = JSON.parse(localStorage.getItem(doneKey) || "[]");
+      setDone(new Set(Array.isArray(saved) ? saved.map(String) : []));
+    } catch {
+      setDone(new Set());
+    }
+  }, [doneKey]);
+
+  const toggle = (batchId: string) => {
+    if (!doneKey) return;
+    setDone(prev => {
+      const next = new Set(prev);
+      if (next.has(batchId)) next.delete(batchId);
+      else next.add(batchId);
+      try { localStorage.setItem(doneKey, JSON.stringify([...next])); } catch { /* localStorage недоступен */ }
+      return next;
+    });
+  };
+
+  const markdown = data ? data.rows.filter(row => row.is_markdown_rec === 1) : [];
+  const shelf = data ? data.rows.filter(row => row.is_shelf_rec === 1) : [];
+  const doneMarkdown = markdown.filter(row => done.has(row.batch_id)).length;
+  const storeValue = store || (data ? String(data.store_id) : "");
+  const dayValue = day || (data ? String(data.day_num) : "");
+
+  return (
+    <main>
+      <Intro tag="рабочее место · продавец" title="Ценники к замене">
+        <Meta label="Магазин" value={data ? data.store_id : "—"} />
+        <Meta label="Дата" value={data ? fmtDate(data.date) : "—"} />
+        <Meta label="Смена" value={data ? `день ${data.day_num}` : "—"} />
+      </Intro>
+
+      <Loading loading={loading} error={error} />
+
+      {data && (
+        <div className="mvp-scroll seller-scroll">
+          <section className="mvp-panel seller-controls">
+            <div className="mvp-filters">
+              <label>Магазин
+                <span className="select-wrap">
+                  <select value={storeValue} onChange={e => setStore(e.target.value)} aria-label="Магазин">
+                    {data.stores.map(id => <option key={id} value={id}>{id}</option>)}
+                  </select>
+                </span>
+              </label>
+              <label>День смены
+                <span className="select-wrap">
+                  <select value={dayValue} onChange={e => setDay(e.target.value)} aria-label="День смены">
+                    {data.days.map(item => (
+                      <option key={item.day_num} value={item.day_num}>{fmtDate(item.date)} · день {item.day_num}</option>
+                    ))}
+                  </select>
+                </span>
+              </label>
+            </div>
+            <div className="actions seller-actions">
+              <button type="button" className="eu-btn" onClick={() => window.print()} title="Распечатать список ценников">
+                <Printer size={16} /><span>Печать</span>
+              </button>
+            </div>
+          </section>
+
+          <section className="seller-totals">
+            <div className="seller-total accent">
+              <span>Заменить ценники</span>
+              <b>{fmtInt(markdown.length - doneMarkdown)}</b>
+              <small>{doneMarkdown ? `готово ${doneMarkdown} из ${markdown.length}` : `всего ${markdown.length}`}</small>
+            </div>
+            <div className="seller-total warn">
+              <span>Проверить полку</span>
+              <b>{fmtInt(shelf.length)}</b>
+              <small>{shelf.length ? "проверить наличие и срок" : "задач нет"}</small>
+            </div>
+            <div className="seller-total">
+              <span>Смена</span>
+              <b className="seller-total-date">{fmtDate(data.date)}</b>
+              <small>магазин {data.store_id} · день {data.day_num}</small>
+            </div>
+          </section>
+
+          {data.rows.length === 0 && (
+            <section className="mvp-panel seller-empty">На этот день задач нет — менять ценники не нужно.</section>
+          )}
+
+          {markdown.length > 0 && (
+            <section>
+              <h2 className="seller-heading">Заменить ценники <small>{markdown.length} шт.</small></h2>
+              <div className="seller-grid">
+                {markdown.map(row => (
+                  <SellerCard key={row.batch_id} row={row} done={done.has(row.batch_id)} onToggle={() => toggle(row.batch_id)} />
+                ))}
+              </div>
+            </section>
+          )}
+
+          {shelf.length > 0 && (
+            <section>
+              <h2 className="seller-heading">Проверить полку <small>{shelf.length} шт.</small></h2>
+              <div className="seller-grid">
+                {shelf.map(row => (
+                  <SellerCard key={row.batch_id} row={row} done={done.has(row.batch_id)} onToggle={() => toggle(row.batch_id)} />
+                ))}
+              </div>
+            </section>
+          )}
+
+          <p className="mvp-note">
+            Показаны только задачи на смену: товар, партия, старая и новая цена, скидка и остаток.
+            Вероятности и финансовые оценки скрыты — продавцу они не нужны.
+          </p>
+        </div>
+      )}
+    </main>
+  );
+}
+
+/* ===================== Загрузка новых данных ===================== */
+
+type UploadFileInfo = { name: string; saved_as: string; table: string; size: number; rows: number };
+type UploadStepInfo = { step: string; title: string; exit_code: number; output: string };
+type UploadJob = {
+  id: string;
+  state: "queued" | "running" | "done" | "failed";
+  step: string;
+  files: UploadFileInfo[];
+  steps: UploadStepInfo[];
+  error: string | null;
+  started_at: string;
+  finished_at: string | null;
+  log_tail?: string;
+};
+
+const UPLOAD_STEPS: [string, string][] = [
+  ["ingest", "Добавить строки в output/"],
+  ["pipeline", "Пересчитать рекомендации и метрики MVP"],
+  ["forecast", "Построить прогноз 91–105"],
+  ["tables", "Обновить сводную таблицу data_4"],
+];
+
+const fmtBytes = (bytes: number) => {
+  if (bytes < 1024) return `${bytes} Б`;
+  if (bytes < 1024 * 1024) return numFmt.format(bytes / 1024) + " КБ";
+  return numFmt.format(bytes / (1024 * 1024)) + " МБ";
+};
+
+function UploadPage() {
+  const [files, setFiles] = useState<FileList | null>(null);
+  const [job, setJob] = useState<UploadJob | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [inputKey, setInputKey] = useState(0);
+
+  const submit = async (event: FormEvent) => {
+    event.preventDefault();
+    if (busy) return;
+    if (!files || !files.length) {
+      setError("Выберите хотя бы один CSV-файл.");
+      return;
+    }
+    setError(null);
+    setBusy(true);
+    setJob(null);
+    const form = new FormData();
+    Array.from(files).forEach(file => form.append("files", file));
+    try {
+      const response = await fetch("/api/mvp/upload/", { method: "POST", body: form });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(payload.error || `Ошибка ${response.status}`);
+      setJob(payload as UploadJob);
+      setFiles(null);
+      setInputKey(key => key + 1);
+    } catch (err) {
+      setError((err as Error).message || "Не удалось отправить файлы");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  useEffect(() => {
+    if (!job || job.state === "done" || job.state === "failed") return;
+    const timer = setTimeout(async () => {
+      try {
+        const response = await fetch(`/api/mvp/upload/status/${job.id}/`);
+        const payload = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(payload.error || `Ошибка ${response.status}`);
+        setJob(payload as UploadJob);
+      } catch (err) {
+        setJob(prev => prev ? { ...prev, state: "failed", error: (err as Error).message } : prev);
+      }
+    }, 800);
+    return () => clearTimeout(timer);
+  }, [job]);
+
+  const activeIndex = job ? UPLOAD_STEPS.findIndex(([key]) => key === job.step) : -1;
+  const running = Boolean(job && (job.state === "queued" || job.state === "running"));
+
+  return (
+    <main>
+      <Intro tag="сервис · загрузка данных" title="Загрузка новых данных">
+        <Meta label="Формат" value="CSV · до 200 МБ" />
+        <Meta label="Файлы" value="5 таблиц CSV" />
+        <Meta label="Режим" value="фоновый пересчёт" />
+      </Intro>
+
+      <div className="mvp-scroll upload-scroll">
+        <section className="mvp-panel upload-intro">
+          <h2>Как добавить новые данные</h2>
+          <ol className="mvp-steps">
+            <li>Выберите один или несколько CSV с новыми строками. Имя файла должно совпадать с таблицей:{" "}
+              <code>stock.csv</code> (или <code>stock_batches.csv</code>), <code>batches.csv</code>, <code>md.csv</code>,{" "}
+              <code>promo.csv</code>, <code>sales.csv</code>.</li>
+            <li>Колонки должны быть как в исходных таблицах. Сервер проверит обязательный набор колонок до запуска.</li>
+            <li>Файлы сохраняются во временную папку, затем автоматически выполняются{" "}
+              <code>src.ingest</code>, <code>src.pipeline</code>, <code>src.forecast</code> и обновление <code>data_4</code>.</li>
+            <li>Повторная загрузка идемпотентна: уже существующие строки пропускаются, конфликт значений — ошибка с текстом в журнале.</li>
+          </ol>
+        </section>
+
+        <form className="mvp-panel upload-form" onSubmit={submit}>
+          <h2>Файлы для загрузки</h2>
+          <label className="upload-drop">
+            <Upload size={22} />
+            <span>{files && files.length ? `Выбрано файлов: ${files.length}` : "Выберите CSV-файлы"}</span>
+            <input key={inputKey} type="file" multiple accept=".csv,text/csv"
+              onChange={event => { setError(null); setFiles(event.target.files); }} />
+          </label>
+          {files && files.length > 0 && (
+            <ul className="upload-files">
+              {Array.from(files).map(file => (
+                <li key={file.name}><b className="mono">{file.name}</b><span>{fmtBytes(file.size)}</span></li>
+              ))}
+            </ul>
+          )}
+          {error && <p className="upload-error" role="alert">{error}</p>}
+          <div className="upload-actions">
+            <button type="submit" className="eu-btn" disabled={busy || running}
+              data-variant={!busy && !running ? "primary" : undefined} data-selected={!busy && !running ? "true" : undefined}>
+              <Upload size={16} /><span>{running ? "Идёт загрузка…" : "Загрузить и пересчитать"}</span>
+            </button>
+            <span className="mvp-note inline">Пересчёт занимает несколько минут; страницу можно не закрывать.</span>
+          </div>
+        </form>
+
+        {job && (
+          <section className={"mvp-panel upload-job " + job.state} aria-live="polite">
+            <h2>Задача {job.id}</h2>
+            <ul className="upload-files">
+              {job.files.map(file => (
+                <li key={file.saved_as}>
+                  <b className="mono">{file.name}</b>
+                  <span>{file.table} · {fmtInt(file.rows)} строк · {fmtBytes(file.size)}</span>
+                </li>
+              ))}
+            </ul>
+            <p className={"mvp-status-banner " + (job.state === "failed" ? "bad" : job.state === "done" ? "good" : "")}>
+              <strong>
+                {job.state === "done" && "Готово: данные добавлены, артефакты обновлены"}
+                {job.state === "failed" && "Ошибка загрузки"}
+                {(job.state === "queued" || job.state === "running") && "Идёт обработка файлов…"}
+              </strong>
+              {job.error && <span>{job.error}</span>}
+            </p>
+            <ol className="upload-steps">
+              {UPLOAD_STEPS.map(([key, title], index) => {
+                const done = job.steps.find(step => step.step === key);
+                const isActive = running && (key === job.step || (job.step === "queued" && index === 0));
+                const state = done ? (done.exit_code === 0 ? "done" : "failed") : isActive ? "active" : job.state === "failed" ? "skipped" : "pending";
+                return (
+                  <li key={key} className={"upload-step " + state}>
+                    <span className="upload-step-mark">{done?.exit_code === 0 ? <Check size={15} /> : isActive ? <RefreshCw size={15} className="spin" /> : index + 1}</span>
+                    <div>
+                      <b>{title}</b>
+                      <code>{key}</code>
+                      {done && done.output && (
+                        <details>
+                          <summary>{done.exit_code === 0 ? "Вывод команды" : "Вывод ошибки"}</summary>
+                          <pre>{done.output}</pre>
+                        </details>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+            {job.state === "done" && (
+              <div className="upload-result">
+                <div className="mvp-links">
+                  <a className="eu-btn" href="#mvp_seller" data-variant="primary" data-selected="true">Открыть ценники продавца</a>
+                  <a className="eu-btn" href="#mvp_future">Прогноз 91–105</a>
+                  <a className="eu-btn" href="#mvp_logs">Журнал операций</a>
+                </div>
+              </div>
+            )}
+            {job.state === "failed" && job.log_tail && (
+              <details className="upload-log" open>
+                <summary>Последние строки вывода</summary>
+                <pre>{job.log_tail}</pre>
+              </details>
+            )}
+          </section>
+        )}
+      </div>
+    </main>
+  );
+}
+
+/* ===================== Технический журнал ===================== */
+
+type LogEntry = {
+  ts: string;
+  level: string;
+  event: string;
+  message: string;
+  [key: string]: unknown;
+};
+type LogsResponse = {
+  entries: LogEntry[];
+  log_file: { path: string; exists: boolean; size: number; lines: number; updated_at: string | null };
+  filter: { limit: number; level: string; q: string };
+};
+
+function fmtLogTs(ts: string) {
+  if (!ts) return "—";
+  const date = new Date(ts);
+  return Number.isNaN(date.getTime())
+    ? ts
+    : date.toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+}
+
+function LogsPage() {
+  const [level, setLevel] = useState("");
+  const [query, setQuery] = useState("");
+  const [limit, setLimit] = useState(200);
+  const [debounced, setDebounced] = useState("");
+  const [auto, setAuto] = useState(true);
+  const [tick, setTick] = useState(0);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setDebounced(query.trim()), 250);
+    return () => clearTimeout(timer);
+  }, [query]);
+
+  useEffect(() => {
+    if (!auto) return;
+    const timer = setInterval(() => setTick(value => value + 1), 5000);
+    return () => clearInterval(timer);
+  }, [auto]);
+
+  const params = new URLSearchParams();
+  params.set("limit", String(limit));
+  if (level) params.set("level", level);
+  if (debounced) params.set("q", debounced);
+  const exportParams = new URLSearchParams();
+  if (level) exportParams.set("level", level);
+  if (debounced) exportParams.set("q", debounced);
+  exportParams.set("limit", "1000");
+  const { data, error, loading } = useApi<LogsResponse>(`/api/mvp/logs/?${params.toString()}&_=${tick}`);
+  const exportUrl = "/api/mvp/logs/export/?" + exportParams.toString();
+  const info = data?.log_file;
+
+  return (
+    <main>
+      <Intro tag="сервис · технический специалист" title="Журнал приложения">
+        <Meta label="Файл" value="logs/app.log" />
+        <Meta label="Записей" value={info?.exists ? fmtInt(info.lines) : "0"} />
+        <Meta label="Обновлён" value={info?.updated_at ? fmtLogTs(info.updated_at) : "—"} />
+      </Intro>
+
+      <div className="mvp-scroll logs-scroll">
+        <section className="mvp-panel logs-controls">
+          <div className="mvp-filters">
+            <label>Уровень
+              <span className="select-wrap">
+                <select value={level} onChange={e => setLevel(e.target.value)} aria-label="Уровень">
+                  <option value="">Все</option>
+                  <option value="INFO">INFO</option>
+                  <option value="WARNING">WARNING</option>
+                  <option value="ERROR">ERROR</option>
+                  <option value="DEBUG">DEBUG</option>
+                </select>
+              </span>
+            </label>
+            <label>Записей
+              <span className="select-wrap">
+                <select value={limit} onChange={e => setLimit(Number(e.target.value))} aria-label="Сколько записей">
+                  {[50, 100, 200, 500, 1000].map(n => <option key={n} value={n}>{n}</option>)}
+                </select>
+              </span>
+            </label>
+            <label className="logs-auto">
+              <input type="checkbox" checked={auto} onChange={e => setAuto(e.target.checked)} />
+              Обновлять каждые 5 с
+            </label>
+          </div>
+          <div className="actions">
+            <label className="mvp-search">
+              <Search size={16} />
+              <input value={query} onChange={e => setQuery(e.target.value)} placeholder="Событие, сообщение, job_id…" aria-label="Поиск по журналу" />
+            </label>
+            <button type="button" className="eu-btn" onClick={() => setTick(value => value + 1)} title="Обновить журнал">
+              <RefreshCw size={16} /><span>Обновить</span>
+            </button>
+            <a className="eu-btn export" href={exportUrl} title="Скачать отфильтрованные записи">
+              <Download size={16} /><span>Журнал</span>
+            </a>
+          </div>
+        </section>
+
+        {data && info && (
+          <section className="mvp-panel logs-source">
+            <span>Файл: <code>{info.path}</code></span>
+            <span>Размер: <b>{fmtBytes(info.size)}</b></span>
+            <span>Строк: <b>{fmtInt(info.lines)}</b></span>
+            <span>Показано: <b>{fmtInt(data.entries.length)}</b> из последних {fmtInt(limit)}</span>
+            <span>Формат: JSON Lines, новые записи сверху</span>
+          </section>
+        )}
+
+        <section className="mvp-panel logs-panel">
+          {error && (
+            <div className="mvp-message">
+              <strong>Журнал недоступен</strong>
+              <p>{error}</p>
+            </div>
+          )}
+          {!error && loading && !data && <div className="mvp-message">Загрузка журнала…</div>}
+          {data && data.entries.length === 0 && (
+            <div className="mvp-message">Записей нет. Журнал появится после загрузки данных или пересчёта пайплайна.</div>
+          )}
+          {data && data.entries.length > 0 && (
+            <ol className="log-list">
+              {data.entries.map((entry, index) => {
+                const { ts, level: entryLevel, event, message, ...rest } = entry;
+                const extra = Object.keys(rest).length ? JSON.stringify(rest) : "";
+                const lvl = String(entryLevel || "INFO").toUpperCase();
+                return (
+                  <li key={`${ts}-${index}`} className={"log-row " + lvl.toLowerCase()}>
+                    <div className="log-head">
+                      <time>{fmtLogTs(String(ts || ""))}</time>
+                      <span className={"log-level " + lvl.toLowerCase()}>{lvl}</span>
+                      <code className="log-event">{String(event || "")}</code>
+                    </div>
+                    {message && <p className="log-message">{String(message)}</p>}
+                    {extra && (
+                      <code className="log-extra" title={extra}>
+                        {extra.length > 700 ? extra.slice(0, 700) + "…" : extra}
+                      </code>
+                    )}
+                  </li>
+                );
+              })}
+            </ol>
+          )}
+        </section>
+      </div>
+    </main>
+  );
+}
+
 export function MvpView({ id }: { id: MvpId }) {
   switch (id) {
+    case "mvp_seller": return <SellerPage />;
+    case "mvp_upload": return <UploadPage />;
+    case "mvp_logs": return <LogsPage />;
     case "mvp_recommendations": return <RecommendationsPage />;
     case "mvp_models": return <ModelsPage />;
     case "mvp_scenarios": return <ScenariosPage />;

@@ -105,10 +105,25 @@ def append_new_data(source: Path, output_dir: Path | None = None, verbose: bool 
 
 
 def main(argv: list[str] | None = None) -> int:
+    import traceback
+    from time import perf_counter
+
+    from . import applog
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path, help="папка с новыми CSV")
     args = parser.parse_args(argv)
-    append_new_data(args.source)
+    started = perf_counter()
+    applog.info("ingest.start", f"Добавление CSV из {args.source}")
+    try:
+        added = append_new_data(args.source)
+    except Exception as exc:  # noqa: BLE001 - журналируем и пробрасываем
+        applog.error("ingest.failed", f"{type(exc).__name__}: {exc}",
+                     source=str(args.source), traceback=traceback.format_exc())
+        raise
+    total = sum(added.values())
+    applog.info("ingest.done", f"Добавлено строк: {total} за {perf_counter() - started:.1f} с",
+                source=str(args.source), added=added)
     return 0
 
 

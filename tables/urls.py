@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import mvp, views
+from . import mvp, technical, views
 
 urlpatterns = [
     path("", views.index),
@@ -16,4 +16,9 @@ urlpatterns = [
     path("api/mvp/future/", mvp.future),
     path("api/mvp/future/export/", mvp.future_export),
     path("api/mvp/metrics-daily/", mvp.metrics_daily),
+    path("api/mvp/seller/", technical.seller),
+    path("api/mvp/upload/", technical.upload),
+    path("api/mvp/upload/status/<str:job_id>/", technical.upload_status),
+    path("api/mvp/logs/", technical.logs),
+    path("api/mvp/logs/export/", technical.logs_export),
 ]
